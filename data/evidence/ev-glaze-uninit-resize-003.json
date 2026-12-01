@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-uninit-resize-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/containers/inplace_vector.hpp",
+  "lines": "666-673",
+  "feature": "cpp17.uninitialized-memory",
+  "pattern": "扩容时只对新增尾部调用 std::uninitialized_value_construct_n",
+  "why_typical": "resize 增长时已有元素不能重新构造，只初始化从 storage_size 到新尺寸的尾部区间。",
+  "excerpt": "      constexpr void resize(size_type sz) // freestanding-deleted\n      {\n         if (sz > N) GLZ_THROW_OR_ABORT(std::bad_alloc());\n\n         if (sz > this->storage_size()) {\n            // Value-initialize the new elements\n            std::uninitialized_value_construct_n(this->data_ptr() + this->storage_size(), sz - this->storage_size());\n            this->set_storage_size(sz);",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；inplace_vector 扩容。"
+}

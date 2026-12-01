@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-using-enum-symbols-002",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/bits/unit_magnitude.h",
+  "lines": "336-342",
+  "feature": "cpp20.using-enum",
+  "pattern": "在 constexpr 函数内用 using enum 简化单位符号模式判断",
+  "why_typical": "斜线分隔模式的取值只在这个格式化函数里使用，using enum 把局部判断里的枚举名缩短到裸枚举值。",
+  "excerpt": "  using enum unit_symbol_solidus;\n  bool denominator = false;\n  constexpr auto den_value = get_value<std::intmax_t>(Den);\n  constexpr auto den_constants_size = magnitude_list_size(DenConstants);\n  constexpr auto den_size = (den_value != 1) + den_constants_size;\n  auto start_denominator = [&]() {\n    if (fmt.solidus == always || (fmt.solidus == one_denominator && den_size == 1)) {",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；单位量级文本格式化。"
+}

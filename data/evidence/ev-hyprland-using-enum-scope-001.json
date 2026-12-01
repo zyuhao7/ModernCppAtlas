@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-using-enum-scope-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/output/Monitor.cpp",
+  "lines": "71-78",
+  "feature": "cpp20.using-enum",
+  "pattern": "在命名空间作用域用 using enum 引入内容类型枚举",
+  "why_typical": "文件顶部已经集中引入多个命名空间，using enum 让作用域枚举的枚举值与其他 using 声明并列，后续代码无需写类型限定。",
+  "excerpt": "using namespace Hyprutils::String;\nusing namespace Hyprutils::Utils;\nusing namespace Hyprutils::OS;\nusing enum NContentType::eContentType;\nusing namespace NColorManagement;\nusing namespace Desktop::View;\nusing namespace Render::GL;\nusing namespace Monitor;",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；输出监视器渲染实现。"
+}

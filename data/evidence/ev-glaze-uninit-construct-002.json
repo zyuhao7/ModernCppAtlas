@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-uninit-construct-002",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/containers/inplace_vector.hpp",
+  "lines": "522-528",
+  "feature": "cpp17.uninitialized-memory",
+  "pattern": "定长构造时用 std::uninitialized_value_construct_n 初始化存储",
+  "why_typical": "内联向量持有未构造的定长缓冲区，构造 n 个元素时对刚好 n 个槽位做值初始化。",
+  "excerpt": "      constexpr explicit inplace_vector(size_type n) // freestanding-deleted\n      {\n         if (n > N) GLZ_THROW_OR_ABORT(std::bad_alloc());\n\n         // Use std::uninitialized_value_construct_n for proper value-initialization\n         std::uninitialized_value_construct_n(this->data_ptr(), n);\n         this->set_storage_size(n);",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；inplace_vector 带长度构造。"
+}

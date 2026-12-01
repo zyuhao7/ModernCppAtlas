@@ -816,3 +816,21 @@ features:
     msvc: "19.34"
     source: https://en.cppreference.com/w/cpp/compiler_support/23
     checked_at: "2026-11-27"
+  cpp14.digit-separators:
+    gcc: "4.9"
+    clang: "3.4"
+    msvc: "19.0"
+    source: https://en.cppreference.com/w/cpp/compiler_support/14
+    checked_at: "2026-11-27"
+  cpp17.uninitialized-memory:
+    gcc: "7.1"
+    clang: "4"
+    msvc: "19.11"
+    source: https://en.cppreference.com/w/cpp/compiler_support/17
+    checked_at: "2026-11-27"
+  cpp20.using-enum:
+    gcc: "11"
+    clang: "13"
+    msvc: "19.24"
+    source: https://en.cppreference.com/w/cpp/compiler_support/20
+    checked_at: "2026-11-27"

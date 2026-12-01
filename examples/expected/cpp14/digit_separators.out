@@ -1,0 +1,5 @@
+[1] million = 1000000
+[2] high nibble = 240
+[3] word = 4294967295
+[4] light = 299792458
+[5] assert ok
