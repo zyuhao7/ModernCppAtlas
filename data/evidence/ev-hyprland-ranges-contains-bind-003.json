@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-contains-bind-003",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/keybinds/Manager.cpp",
+  "lines": "534-535",
+  "feature": "cpp23.ranges-contains",
+  "pattern": "收集命中绑定时用 ranges::contains 避免重复追加",
+  "why_typical": "候选绑定可能从多条路径命中，contains 让去重条件与 emplace_back 紧邻，意图清楚。",
+  "excerpt": "        if (!std::ranges::contains(hits, bind))\n            hits.emplace_back(bind);",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；快捷键匹配结果去重。"
+}

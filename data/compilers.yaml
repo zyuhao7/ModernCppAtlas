@@ -834,3 +834,21 @@ features:
     msvc: "19.24"
     source: https://en.cppreference.com/w/cpp/compiler_support/20
     checked_at: "2026-11-27"
+  cpp20.char8-t:
+    gcc: "9"
+    clang: "16"
+    msvc: "19.22"
+    source: https://en.cppreference.com/w/cpp/compiler_support/20
+    checked_at: "2026-12-03"
+  cpp23.string-contains:
+    gcc: "11"
+    clang: "12"
+    msvc: "19.30"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-03"
+  cpp23.ranges-contains:
+    gcc: "13"
+    clang: "19"
+    msvc: "19.34"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-03"

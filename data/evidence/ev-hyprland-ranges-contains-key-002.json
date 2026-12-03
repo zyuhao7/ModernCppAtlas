@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-contains-key-002",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/managers/input/InputManager.cpp",
+  "lines": "1754-1757",
+  "feature": "cpp23.ranges-contains",
+  "pattern": "转发按键前用 ranges::contains 判断键码是否已按下",
+  "why_typical": "输入路径需要快速去重，contains 的结果直接参与重复按键过滤，避免手写 find。",
+  "excerpt": "        const auto CONTAINS = std::ranges::contains(m_pressed, event.keycode);\n\n        if (CONTAINS && pressed)\n            return;",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；键盘事件分发。"
+}

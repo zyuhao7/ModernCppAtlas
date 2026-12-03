@@ -1,0 +1,5 @@
+[1] code units = 2
+[2] first byte = 206
+[3] literal is char8_t = true
+[4] view size = 2
+[5] u8 pointer to char pointer = false

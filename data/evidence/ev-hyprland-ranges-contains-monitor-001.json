@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-contains-monitor-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/state/MonitorStateTracker.cpp",
+  "lines": "12-13",
+  "feature": "cpp23.ranges-contains",
+  "pattern": "ranges::contains 直接在监视器范围上判断成员是否存在",
+  "why_typical": "函数只关心存在性，范围版本省去 begin/end 与 end 哨兵比较，返回语句与函数名同形。",
+  "excerpt": "bool IMonitorStateTracker::contains(PHLMONITOR monitor) const {\n    return std::ranges::contains(allMonitors(), monitor);",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；监视器状态跟踪。"
+}

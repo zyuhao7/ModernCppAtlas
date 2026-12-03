@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-string-contains-substr-003",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/state/workspace/Resolver.cpp",
+  "lines": "151-153",
+  "feature": "cpp23.string-contains",
+  "pattern": "对 substr 结果用 contains 解析 empty 工作区的附加标志",
+  "why_typical": "截掉固定前缀后依次检查 m 与 n 两个标志，contains 让两个布尔判断保持同一形状。",
+  "excerpt": "    if (in.starts_with(\"empty\")) {\n        const bool SAME_MONITOR = in.substr(5).contains(\"m\");\n        const bool NEXT         = in.substr(5).contains(\"n\");",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；工作区规则解析。"
+}
