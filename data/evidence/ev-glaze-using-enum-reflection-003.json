@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-using-enum-reflection-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/core/error_category.hpp",
+  "lines": "10-14",
+  "feature": "cpp20.using-enum",
+  "pattern": "在模板特化内用 using enum 暴露错误码枚举值",
+  "why_typical": "反射元数据把错误码的键名与枚举值并列写出，using enum 省去每个键名前的类型限定，仍保持枚举的强类型。",
+  "excerpt": "struct glz::meta<glz::error_code>\n{\n   static constexpr sv name = \"glz::error_code\";\n   using enum glz::error_code;\n   static constexpr std::array keys{\"none\",",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；glaze 错误码反射。"
+}

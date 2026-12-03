@@ -122,7 +122,12 @@ def read_frontmatter(path: Path, report: Report) -> tuple[dict, str] | None:
 
 
 def git(repo_dir: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=repo_dir, text=True, capture_output=True)
+    return subprocess.run(
+        ["git", "--no-replace-objects", *args],
+        cwd=repo_dir,
+        text=True,
+        capture_output=True,
+    )
 
 
 def ensure_commit(repo_dir: Path, commit: str) -> bool:

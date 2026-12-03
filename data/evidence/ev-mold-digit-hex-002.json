@@ -1,0 +1,21 @@
+{
+  "id": "ev-mold-digit-hex-002",
+  "repo": "rui314/mold",
+  "commit": "27162691b71a3bc84ac4c9b4b9d7c214fad317d3",
+  "path": "src/arch-arm32.cc",
+  "lines": "180-181",
+  "feature": "cpp14.digit-separators",
+  "pattern": "用单引号按 16 位分组 32 位十六进制掩码",
+  "why_typical": "高低 16 位分别分组，读者一眼看出掩码覆盖整个 32 位字，而不是数零。",
+  "excerpt": "    *(ul32 *)loc = (*(ul32 *)loc & 0x8000'0000) | (val & 0x7fff'ffff);\n    break;",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；ARM PREL31 重定位。"
+}

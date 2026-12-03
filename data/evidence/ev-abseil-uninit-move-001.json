@@ -1,0 +1,21 @@
+{
+  "id": "ev-abseil-uninit-move-001",
+  "repo": "abseil/abseil-cpp",
+  "commit": "2065f4ded0558c6f89fee67c8e5228feb4eb960e",
+  "path": "absl/debugging/symbolize_elf.inc",
+  "lines": "242-245",
+  "feature": "cpp17.uninitialized-memory",
+  "pattern": "扩容时用 std::uninitialized_move_n 把对象搬进新的裸内存",
+  "why_typical": "地址表容量翻倍后先把旧对象移动到新缓冲区，再销毁旧对象并释放内存，是未初始化算法的经典配合。",
+  "excerpt": "    if (obj_) {\n      std::uninitialized_move_n(obj_, size_, new_obj_);\n      std::destroy_n(obj_, size_);\n      base_internal::LowLevelAlloc::Free(obj_);",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；ELF 符号解析地址表扩容。"
+}

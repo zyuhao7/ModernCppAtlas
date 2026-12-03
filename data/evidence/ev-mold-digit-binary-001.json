@@ -1,0 +1,21 @@
+{
+  "id": "ev-mold-digit-binary-001",
+  "repo": "rui314/mold",
+  "commit": "27162691b71a3bc84ac4c9b4b9d7c214fad317d3",
+  "path": "src/arch-arm32.cc",
+  "lines": "124-125",
+  "feature": "cpp14.digit-separators",
+  "pattern": "用单引号按半字节分组 ARM 分支指令的二进制掩码",
+  "why_typical": "掩码的每个 4 位字段对应指令编码中的固定位置，二进制字面量配合分隔符把位布局直接写进源码。",
+  "excerpt": "  buf[0] = (buf[0] & 0b1111'1000'0000'0000) | (sign << 10) | imm10;\n  buf[1] = (buf[1] & 0b1101'0000'0000'0000) | (J1 << 13) | (J2 << 11) | imm11;",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-11-27",
+  "is_test": false,
+  "notes": "生产路径；ARM Thumb 分支重定位写入。"
+}

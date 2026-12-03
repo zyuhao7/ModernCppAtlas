@@ -1,0 +1,4 @@
+[1] value-init = 0 0 0 alive = 3
+[2] moved = 7 8 9 alive = 9
+[3] after destroy moved alive = 6
+[4] after cleanup alive = 0
