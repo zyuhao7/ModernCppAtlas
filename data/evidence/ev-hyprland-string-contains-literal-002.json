@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-string-contains-literal-002",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "hyprctl/src/main.cpp",
+  "lines": "488-492",
+  "feature": "cpp23.string-contains",
+  "pattern": "拼接后的请求字符串用 contains 判断是否走 instances 分支",
+  "why_typical": "请求路由先格式化出完整路径，再按子串分派，contains 替代了 find != npos 的样板。",
+  "excerpt": "    fullRequest = std::format(\"{}/{}\", fullArgs, fullRequest);\n\n    // instances is HIS-independent\n    if (fullRequest.contains(\"/instances\")) {\n        instancesRequest(json);",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；hyprctl 命令行请求分派。"
+}

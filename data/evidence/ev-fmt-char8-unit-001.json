@@ -1,0 +1,21 @@
+{
+  "id": "ev-fmt-char8-unit-001",
+  "repo": "fmtlib/fmt",
+  "commit": "1be298e1bd68957e4cd352e1f676f00e07dcfb57",
+  "path": "include/fmt/base.h",
+  "lines": "923-931",
+  "feature": "cpp20.char8-t",
+  "pattern": "用 __cpp_char8_t 守卫为 char8_t 增加代码单元特化",
+  "why_typical": "格式化库需要把 UTF-8 代码单元与宽字符区分开，特性宏保证在 C++17 模式编译时同一份头文件仍然可用。",
+  "excerpt": "// Specifies if `T` is a code unit type.\ntemplate <typename T> struct is_code_unit : std::false_type {};\ntemplate <> struct is_code_unit<char> : std::true_type {};\ntemplate <> struct is_code_unit<wchar_t> : std::true_type {};\ntemplate <> struct is_code_unit<char16_t> : std::true_type {};\ntemplate <> struct is_code_unit<char32_t> : std::true_type {};\n#ifdef __cpp_char8_t\ntemplate <> struct is_code_unit<char8_t> : bool_constant<is_utf8_enabled> {};\n#endif",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；fmt 的代码单元类型判定。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-char8-symbol-003",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/framework/symbol_text.h",
+  "lines": "124-130",
+  "feature": "cpp20.char8-t",
+  "pattern": "consteval 构造函数接收 char8_t 数组保存 UTF-8 单位符号",
+  "why_typical": "单位符号在编译期解析，char8_t 数组直接表达 u8 字面量，同时保留一份 basic 字面量用于可移植显示。",
+  "excerpt": "  // NOLINTNEXTLINE(*-avoid-c-arrays)\n  consteval symbol_text(const char8_t (&u)[N + 1], const char (&a)[M + 1]) : utf8_(u), portable_(a)\n  {\n    MP_UNITS_EXPECTS(u[N] == char8_t{});\n    MP_UNITS_EXPECTS(a[M] == char{});\n    MP_UNITS_EXPECTS(detail::is_basic_literal_character_set(a));\n  }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；编译期单位符号文本。"
+}

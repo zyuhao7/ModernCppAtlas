@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-string-contains-char-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/Compositor.cpp",
+  "lines": "851-853",
+  "feature": "cpp23.string-contains",
+  "pattern": "用 string::contains(char) 检查参数里是否出现空格或制表符",
+  "why_typical": "函数先判断没有分隔符就原样返回，contains 的字符重载让条件读起来就是业务语义。",
+  "excerpt": "Vector2D CCompositor::parseWindowVectorArgsRelative(const std::string& args, const Vector2D& relativeTo) {\n    if (!args.contains(' ') && !args.contains('\\t'))\n        return relativeTo;",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；窗口向量参数解析。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-nlohmann-char8-path-002",
+  "repo": "nlohmann/json",
+  "commit": "55f93686c01528224f448c19128836e7df245f72",
+  "path": "include/nlohmann/detail/conversions/from_json.hpp",
+  "lines": "543-547",
+  "feature": "cpp20.char8-t",
+  "pattern": "C++20 分支用 std::u8string_view 构造 std::filesystem::path",
+  "why_typical": "C++20 弃用 u8path 后，库把内部 UTF-8 字节重新解释为 char8_t 并交给 u8string_view，是迁移路径的典型写法。",
+  "excerpt": "#ifdef JSON_HAS_CPP_20\n    p = std_fs::path(std::u8string_view(reinterpret_cast<const char8_t*>(s.data()), s.size()));\n#else\n    p = std_fs::u8path(s); // accepts UTF-8 encoded std::string in C++17, deprecated in C++20\n#endif",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-03",
+  "is_test": false,
+  "notes": "生产路径；JSON 字符串到文件路径的转换。"
+}
