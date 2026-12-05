@@ -14,6 +14,9 @@ int main() {
   std::vector<int> copied(std::from_range, source);
   std::list<int> chained(std::from_range, copied);
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_containers_ranges"
+#endif
   std::vector<int> copied(source.begin(), source.end());
   std::list<int> chained(copied.begin(), copied.end());
 #endif

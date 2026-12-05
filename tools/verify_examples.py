@@ -27,6 +27,9 @@ STANDARDS = {
 }
 
 
+REQUIRE_STD_MACRO = "MODERN_CPP_ATLAS_REQUIRE_STD"
+
+
 def standard_for(path: Path) -> str:
     for part in path.relative_to(EXAMPLES).parts:
         if part in STANDARDS:
@@ -38,11 +41,40 @@ def expected_path(path: Path) -> Path:
     return EXPECTED / path.relative_to(EXAMPLES).with_suffix(".out")
 
 
+def build_compile_command(
+    compiler: str,
+    standard: str,
+    source: Path,
+    binary: Path,
+    *,
+    require_std: bool = False,
+) -> list[str]:
+    command = [
+        compiler,
+        f"-std={standard}",
+        "-Wall",
+        "-Wextra",
+        "-pedantic",
+    ]
+    if require_std:
+        command.append(f"-D{REQUIRE_STD_MACRO}")
+    command.extend([str(source), "-o", str(binary)])
+    return command
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", default="g++")
     parser.add_argument(
         "--run", action="store_true", help="run each binary after linking"
+    )
+    parser.add_argument(
+        "--require-std",
+        action="store_true",
+        help=(
+            f"define -D{REQUIRE_STD_MACRO} so fallback branches fail to compile "
+            "instead of silently degrading"
+        ),
     )
     parser.add_argument(
         "--update-expected",
@@ -64,16 +96,13 @@ def main() -> int:
             standard = standard_for(path)
             binary = Path(tmp) / path.relative_to(EXAMPLES).with_suffix("")
             binary.parent.mkdir(parents=True, exist_ok=True)
-            command = [
+            command = build_compile_command(
                 args.compiler,
-                f"-std={standard}",
-                "-Wall",
-                "-Wextra",
-                "-pedantic",
-                str(path),
-                "-o",
-                str(binary),
-            ]
+                standard,
+                path,
+                binary,
+                require_std=args.require_std,
+            )
             result = subprocess.run(command, text=True, capture_output=True)
             label = f"{path.relative_to(ROOT)} [{standard}]"
             if result.returncode != 0:

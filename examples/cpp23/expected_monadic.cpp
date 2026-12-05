@@ -48,6 +48,9 @@ int main() {
 }
 
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_expected >= 202211L"
+#endif
 
 // 标准库缺少 monadic 操作时（例如 Clang 配旧版 libstdc++），
 // 用显式分支演示同样的六个场景。
