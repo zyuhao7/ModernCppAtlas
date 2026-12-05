@@ -32,7 +32,7 @@ review:
 
 判断主机字节序过去靠非标准手段：`__BYTE_ORDER__`、`__LITTLE_ENDIAN` 这类编译器宏，或者运行期用 `union` / `reinterpret_cast` 探一位。宏依赖具体编译器，写成 `#ifdef` 到处散落；运行期探测会把一个编译期就该确定的事实推迟到运行时，既拖慢热路径也让常量表达式不可用。`boost::endian` 提供了完整方案，但要引入依赖。
 
-C++20 的 `std::endian` 是一个 `enum class`，取值 `little`、`big`、`native`。`native` 描述主机字节序，是编译期常量，可以出现在 `if constexpr`、`static_assert` 和模板参数里；标准还要求 `native` 必须等于 `little` 或 `big` 之一，因此不用担心混合端序。它只描述事实，不做任何字节交换。
+C++20 的 `std::endian` 是一个 `enum class`，取值 `little`、`big`、`native`。`native` 描述主机字节序，是编译期常量，可以出现在 `if constexpr`、`static_assert` 和模板参数里；在纯小端或纯大端平台上 `native` 分别等于 `little` 或 `big`，在混合端序平台上则与二者均不相等。它只描述事实，不做任何字节交换。
 
 ## 基础用法
 
@@ -98,7 +98,7 @@ int main() {
 
 **浮点与结构体的布局更复杂。** `std::endian` 只描述整型的字节序；浮点表示、结构体填充、位域布局是另外的表示问题，跨平台交换时不能仅靠 `endian` 判断。
 
-**混合端序在实际目标上几乎不存在。** 标准要求 `native` 等于 `little` 或 `big` 之一，这两者之外的“混合”端序不被支持，比较时无需为它写分支。
+**混合端序在标准中被允许但现实中极少见。** C++20 规定在混合端序平台上 `std::endian::native` 既不等于 `little` 也不等于 `big`；若代码只处理纯小端与纯大端，建议用 `static_assert(std::endian::native == std::endian::little || std::endian::native == std::endian::big)` 显式兜底。
 
 **旧工具链没有它。** GCC 8、Clang 7（libc++）、MSVC 19.22 起才提供。更早的编译器要退回 `__BYTE_ORDER__`、`boost::endian` 或运行期探测。
 

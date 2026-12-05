@@ -79,7 +79,7 @@ int main() {
 
 **循环移位的计数。** `std::rotl` / `std::rotr` 接收 `int` 计数，并按类型位宽归约。旋转常用于哈希、校验和与加密实现，替代“移位加或”的手写组合。
 
-**Power-of-2 是另一组接口。** `std::has_single_bit`、`std::bit_ceil`、`std::bit_floor`、`std::bit_width` 来自 P0556R3，与本页的计数、旋转函数一起构成 `<bit>`，但属于独立提案与另一组语义；需要判断 2 的幂时优先用 `has_single_bit`，不要用 `popcount(x) == 1` 漏掉 0。
+**Power-of-2 是另一组接口。** `std::has_single_bit`、`std::bit_ceil`、`std::bit_floor`、`std::bit_width` 来自 P0556R3，与本页的计数、旋转函数一起构成 `<bit>`，但属于独立提案与另一组语义；需要判断 2 的幂时优先用 `has_single_bit`，语义比 `popcount(x) == 1` 更直接，也避免手写 `(x & (x - 1)) == 0` 漏掉 0。
 
 ## 真实项目证据
 

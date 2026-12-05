@@ -76,22 +76,15 @@ void f() {
 }
 ```
 
-在模板实体实例化期间，只要条件在实例化后不再是值依赖的（字面量 `false`、`std::is_pointer_v<T>` 都满足），被丢弃的子语句就不会被实例化。所以条件不必直接依赖模板参数，另一个分支里的依赖表达式也不会被实例化：
+在模板实体实例化期间，只要条件在实例化后不再是值依赖的（字面量 `false`、`std::is_pointer_v<T>` 都满足），被丢弃的子语句就不会被实例化，其中的**依赖表达式**也不会报错。但注意：丢弃分支中**不依赖模板参数**的非法语句（如 `int x = "not an int";`）在标准层面属于 IFNDR（非良构、不要求诊断），不同编译器行为可能不一致，不应依赖：
 
 ```cpp
-template <typename T>
-void f() {
-  if constexpr (false) {
-    int x = "not an int";  // 合法：模板实例化时丢弃分支不实例化
-  }
-}
-
 template <typename T>
 void g() {
   if constexpr (true) {
     int x = 1;
   } else {
-    typename T::missing value;  // 合法：else 分支被丢弃
+    typename T::missing value;  // 合法：依赖 T 的表达式在丢弃分支中不实例化
   }
 }
 ```

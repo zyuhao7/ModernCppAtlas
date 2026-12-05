@@ -36,7 +36,7 @@ C++11 的解决办法是为自定义类型特化 `std::hash`。特化一旦存�
 
 ## 基础用法
 
-特化写在 `namespace std` 内，提供一个 `constexpr` 可调用对象（通常就是 `operator()`），接收键类型并返回 `size_t`。键类型本身还需要 `operator==`。
+特化写在 `namespace std` 内，提供一个 `const` 可调用的 `operator()`，接收键类型并返回 `size_t`。键类型本身还需要 `operator==`。
 
 <!-- compile -->
 
@@ -88,7 +88,7 @@ int main() {
 
 **有状态的哈希对象。** 特化不一定无状态。`nghttp2` 在 `std::hash<ngtcp2_cid>` 里保存 SipHash 密钥，用随机化抵抗哈希碰撞攻击；容器按值保存哈希对象，构造时生成密钥。
 
-**用模板参数替代全局特化。** 不想触碰 `namespace std` 时，可以把哈希写成独立函数对象，作为 `unordered_map` 的第二个模板参数传入。特化的优势是“默认生效”，缺点是影响全局。
+**用模板参数替代全局特化。** 不想触碰 `namespace std` 时，可以把哈希写成独立函数对象，作为 `unordered_map` 的第三个模板参数（或 `unordered_set` 的第二个模板参数）传入。特化的优势是“默认生效”，缺点是影响全局。
 
 **保证与 `operator==` 一致。** 哈希只决定桶位置，相等判断仍由 `operator==` 完成；两者对“相等”的定义必须一致，否则会出现“相同键查不到”的隐蔽缺陷。
 
@@ -114,7 +114,7 @@ int main() {
 ## 库联动
 
 - [std::unordered_map](cpp11.unordered-map.md) 与 [std::unordered_set](cpp11.unordered-set.md)：默认使用 `std::hash` 的无序容器。
-- **`std::hash` 标准特化**：`std::string`、`std::shared_ptr`、`std::filesystem::path` 等类型已有标准提供或标准库实现的哈希。
+- **`std::hash` 标准特化**：`std::string`、`std::shared_ptr`、`std::thread::id`、`std::error_code` 等类型已有标准提供的哈希（`std::filesystem::path` 的 `std::hash` 特化直到 C++26 才加入标准）。
 - **`absl::Hash`**：Abseil 提供的通用哈希框架，支持自动组合成员，避免手写特化。
 - **`std::equal_to`**：容器的相等谓词，必须与哈希语义一致。
 - **自定义哈希模板参数**：`unordered_map<Key, Value, MyHash>`，不想特化 `std::hash` 时的替代方案。

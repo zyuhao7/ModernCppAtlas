@@ -91,7 +91,7 @@ int main() {
 | stdexec | [`include/stdexec/__detail/__connect_awaitable.hpp#L169-L176`](https://github.com/NVIDIA/stdexec/blob/6d7ad689f4d4831c5136e4abe1c601f9a3b64e43/include/stdexec/__detail/__connect_awaitable.hpp#L169-L176) | 注释指出成员直接初始化本应触发复制消除，GCC 未实现，退回 `__manual_lifetime`    | 展示规则适用于成员初始化，以及编译器缺陷带来的回退 |
 | stdexec | [`include/stdexec/__detail/__any.hpp#L481-L489`](https://github.com/NVIDIA/stdexec/blob/6d7ad689f4d4831c5136e4abe1c601f9a3b64e43/include/stdexec/__detail/__any.hpp#L481-L489)                             | 同样的初始化在 GCC 上失败时改用 placement new 在 union 成员上直接构造           | placement new 与保证复制消除效果等价，可作为回退   |
 
-三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。它们都来自同一仓库，且后两条是针对 GCC 未完整实现的规避路径，因此本条目标定为 B 级；特性本身的规则由标准保证，证据只反映生产代码如何依赖它。
+三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。三条证据目前来自同一仓库（其中后两条是针对 GCC 未完整实现的规避路径），后续可补充其他开源项目的生产用法；特性本身的规则由标准保证，证据反映生产代码如何依赖及兜底它。
 
 ## 陷阱与边界
 

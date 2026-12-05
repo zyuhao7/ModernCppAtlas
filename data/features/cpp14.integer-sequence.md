@@ -111,11 +111,11 @@ C++17 的折叠表达式可以简化展开体，但生成下标仍然需要 `ind
 
 ## 真实项目证据
 
-| 项目          | 位置                                                                                                                                                                                         | 用法                                                  | 为什么典型                                      |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------- |
-| mp-units      | [`src/core/include/mp-units/ext/algorithm.h#L167-L177`](https://github.com/mpusz/mp-units/blob/27d2def9082ce00d7eb4f75695dbead4a748f23f/src/core/include/mp-units/ext/algorithm.h#L167-L177) | 用 `index_sequence` 展开 tuple，把每个元素交给回调    | 序列生成与折叠展开分离，是 tuple 遍历的标准骨架 |
-| nlohmann/json | [`single_include/nlohmann/json.hpp#L5230-L5234`](https://github.com/nlohmann/json/blob/55f93686c01528224f448c19128836e7df245f72/single_include/nlohmann/json.hpp#L5230-L5234)                | 用 `index_sequence` 把 JSON 数组下标展开成 tuple 元素 | 序列下标直接对应容器位置，避免手写每个字段      |
-| drogon        | [`lib/inc/drogon/utils/coroutine.h#L887-L892`](https://github.com/drogonframework/drogon/blob/3aae769cc405cf5abb9d477675c6430924f02c7c/lib/inc/drogon/utils/coroutine.h#L887-L892)           | 用 `index_sequence_for` 展开一组异步任务并逐个启动    | 类型包长度决定任务数，下标在编译期完成分配      |
+| 项目          | 位置                                                                                                                                                                                                        | 用法                                                  | 为什么典型                                      |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------- |
+| mp-units      | [`src/core/include/mp-units/ext/algorithm.h#L167-L177`](https://github.com/mpusz/mp-units/blob/27d2def9082ce00d7eb4f75695dbead4a748f23f/src/core/include/mp-units/ext/algorithm.h#L167-L177)                | 用 `index_sequence` 展开 tuple，把每个元素交给回调    | 序列生成与折叠展开分离，是 tuple 遍历的标准骨架 |
+| nlohmann/json | [`include/nlohmann/detail/conversions/from_json.hpp#L445-L449`](https://github.com/nlohmann/json/blob/55f93686c01528224f448c19128836e7df245f72/include/nlohmann/detail/conversions/from_json.hpp#L445-L449) | 用 `index_sequence` 把 JSON 数组下标展开成 tuple 元素 | 序列下标直接对应容器位置，避免手写每个字段      |
+| drogon        | [`lib/inc/drogon/utils/coroutine.h#L887-L892`](https://github.com/drogonframework/drogon/blob/3aae769cc405cf5abb9d477675c6430924f02c7c/lib/inc/drogon/utils/coroutine.h#L887-L892)                          | 用 `index_sequence_for` 展开一组异步任务并逐个启动    | 类型包长度决定任务数，下标在编译期完成分配      |
 
 三条证据均为 `manual` 级：作者复核过出处与行号，尚未引入第二名审核者。三处都在生产路径，覆盖 tuple 遍历、序列化与任务批量启动。
 
@@ -123,7 +123,7 @@ C++17 的折叠表达式可以简化展开体，但生成下标仍然需要 `ind
 
 **序列只存在于类型里。** `integer_sequence` 没有运行期迭代器，不能 `for` 遍历；它的用途是让编译器展开参数包，而不是替代普通数组。
 
-**展开顺序不保证。** C++17 之前，花括号初始化列表中的求值顺序没有保证；依赖副作用的展开写法要改用折叠表达式或显式循环。
+**函数实参展开顺序不保证，花括号列表保证从左到右。** 普通函数调用 `sink(func(std::get<Is>(tuple))...)` 的实参求值顺序未指定；而自 C++11 起，花括号初始化列表 `{0, ((void)func(...), 0)...}` 严格按从左到右顺序求值，C++17 起则可直接用逗号折叠表达式 `(func(std::get<Is>(tuple)), ...)`。
 
 **空包需要单独处理。** 展开为空时，`func(std::get<Is>(tuple))...` 可能生成空表达式；用额外哨兵元素或偏特化处理 `index_sequence<>`。
 

@@ -74,7 +74,7 @@ int main() {
 
 **只在需要时交换。** 主机端序与线格式一致时，交换是多余开销。glaze 写 BSON 小端格式时用 `if constexpr` 判断 `std::endian::native == std::endian::big`，只在主机为大端时才调用 `std::byteswap`，这一分支在编译期就被消除。
 
-**先转无符号再交换。** 对有符号整数，标准本身允许交换，但结果依赖补码表示，可移植性差。glaze 的做法是 `static_cast<std::make_unsigned_t<T>>(value)` 后再交换，再转回原类型，避免有符号值的表示与移位问题。
+**先转无符号再交换。** C++20 起有符号整数已强制采用补码表示，标准允许直接对有符号整数调用 `std::byteswap`，但对负数翻转字节会改变符号位与数值语义。glaze 的做法是 `static_cast<std::make_unsigned_t<T>>(value)` 后再交换，在线格式读写中保持纯位模式语义，也避免回退路径上的有符号移位问题。
 
 **用特性测试宏做兼容层。** 新函数需要旧标准库兼容。nlohmann/json 在 `byte_swap` 里用 `__cpp_lib_byteswap` 判断，可用时对整型调用 `std::byteswap`，不可用时继续走下方的逐字节循环；单字节情况提前返回。
 
@@ -90,7 +90,7 @@ int main() {
 | stephenberry/glaze | [`include/glaze/bson/write.hpp#L67-L75`](https://github.com/stephenberry/glaze/blob/d78832c82289c61a9315bfbc35332cec9f4e93ca/include/glaze/bson/write.hpp#L67-L75)                                          | 按主机端序 `if constexpr` 判断，必要时对无符号版本调用 `std::byteswap` | 小端线格式写入，端序分支在编译期消除，交换只对整数类型启用 |
 | abseil/abseil-cpp  | [`absl/numeric/bits.h#L217-L226`](https://github.com/abseil/abseil-cpp/blob/2065f4ded0558c6f89fee67c8e5228feb4eb960e/absl/numeric/bits.h#L217-L226)                                                         | 标准可用时 `using std::byteswap;`，不可用时在下方提供等价实现          | 跨标准兼容层，调用方看到统一的 `absl::byteswap`            |
 
-三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。两处来自生产路径，覆盖二进制反序列化、线格式写入和库内兼容层三种场景。
+三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。三处均来自生产路径，覆盖二进制反序列化、线格式写入和库内兼容层三种场景。
 
 ## 陷阱与边界
 
@@ -98,11 +98,11 @@ int main() {
 
 **结果类型不变。** `std::byteswap` 返回与实参相同的类型，不会悄悄加宽。对 `std::uint8_t` 调用得到原值；若想以数值形式输出，记得先转成 `int`，否则 `operator<<` 会按字符处理。
 
-**有符号值的表示问题。** 标准允许对任意整型交换，但有符号负数的字节表示依赖补码；需要可移植时先转无符号类型。
+**有符号值的语义问题。** C++20 起有符号整数保证为补码表示，标准允许对有符号整型交换，但对负数翻转字节会改变符号位与数值含义；序列化线格式时显式转无符号类型更清晰。
 
 **不处理端序本身。** 它只翻转字节，不知道主机是小端还是大端。判断端序仍要用 `std::endian`，二者通常配合使用。
 
-**填充位的类型不保证可用。** 实现可能拒绝含有填充位的整数类型；常规的 `std::uintN_t` 没有这个问题。
+**含填充位的类型在编译期被拒绝。** C++23 标准强制要求 `std::has_unique_object_representations_v<T>` 为真（`Mandates`），含填充位的整数类型调用 `std::byteswap` 属于编译错误；常规的 `std::uintN_t` 没有这个问题。
 
 **旧工具链没有它。** GCC 12、Clang 14、MSVC 19.31 起提供。更早版本只能用编译器内建或逐字节循环。
 

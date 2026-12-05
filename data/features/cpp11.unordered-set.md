@@ -135,7 +135,7 @@ int main() {
 
 - **`<unordered_set>`**：容器本体；对应的 `<unordered_map>` 提供键值版本。
 - **`<functional>`**：`std::hash` 与 `std::equal_to` 是默认哈希和相等策略，自定义键可特化或传入函数对象。
-- **`<algorithm>`**：C++20 的 `std::erase_if` 可以直接按条件批量删除元素。
+- **`std::erase_if`（C++20）**：定义在 `<unordered_set>` 中，可直接按谓词批量删除元素，无需手写迭代删除循环。
 - **Abseil / TBB**：`absl::flat_hash_set` 用开放寻址降低指针追逐，`tbb::concurrent_unordered_set` 提供并发插入查找。
 - **drogon / mold**：分别展示连接集合、回调桶去重与命令行选项去重三种生产用法。
 

@@ -78,7 +78,7 @@ int main() {
 
 **原地构造不可默认构造的值。** `try_emplace` 把参数直接传给映射值构造函数，映射值不必可默认构造、也不必可移动，适合持有 `mutex`、引用包装或带显式构造函数的类型。
 
-**异构查找配合透明比较器。** 在 `std::map<std::string, T, std::less<>>` 上用 `std::string_view` 查找时，C++17 的异构重载可以避免为查找临时构造 `std::string`；`try_emplace` 与这些重载属于同一批接口改进。
+**异构查找与异构插入版本不同。** 在 `std::map<std::string, T, std::less<>>` 上用 `std::string_view` 做透明查找（`find`、`count` 等）始于 C++14；但 `try_emplace` 与 `insert_or_assign` 在 C++17/20/23 仍只接受 `key_type`，异构键重载直到 C++26（P2363R5）才加入标准。
 
 ## 真实项目证据
 
@@ -104,7 +104,7 @@ int main() {
 
 **与 `operator[]` 的构造差异。** `operator[]` 在键不存在时默认构造映射值再赋值，要求可默认构造；`try_emplace` 没有这个要求，构造开销也更低。
 
-**支持时间。** GCC 6.1、Clang 3.7、MSVC 19.0 起提供；两个接口都随 C++17 进入标准，没有单独的特性测试宏。
+**支持时间。** GCC 6.1、Clang 3.7、MSVC 19.0 起提供；对应的特性测试宏为 `__cpp_lib_map_try_emplace` 与 `__cpp_lib_unordered_map_try_emplace`（值均为 `201411L`）。
 
 ## 库联动
 

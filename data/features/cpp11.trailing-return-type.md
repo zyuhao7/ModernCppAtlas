@@ -77,7 +77,7 @@ int main() {
 
 **也可以写普通类型。** `auto f() -> int` 等价于 `int f()`；尾置写法在返回类型很长或需要与函数名对齐时更易读，fmt 的路径辅助类就统一采用这种风格。
 
-**SFINAE 探测必须用尾置。** detection idiom 的 `decltype(U::member, yes())` 需要引用模板参数 `U`，只有尾置位置能写出；drogon 的 ORM 映射器用它判断类型是否提供了主键查询函数。
+**SFINAE 探测常用尾置形式。** detection idiom 的 `decltype(U::member, yes())` 写在尾置返回位置可读性更好（引用函数形参名时则必须用尾置）；drogon 的 ORM 映射器用它判断类型是否提供了主键查询函数。
 
 **与 `auto` 占位返回的区别。** `auto f()` 由函数体推导返回类型，要求函数体可见；`auto f() -> T` 显式给出类型，可用于只有声明没有定义的场景，也允许返回类型引用参数名。
 
@@ -107,7 +107,7 @@ int main() {
 
 **旧编译器支持。** GCC 4.4、Clang 3.0、MSVC 2010（16.0）起可用；更老的工具链需要 typedef 或宏绕过。
 
-**与概念约束的顺序。** C++20 起模板约束写在参数列表之后、返回类型之前，与尾置返回组合时要注意位置：`template <typename T> requires C<T> auto f(T) -> R`。
+**与概念约束的顺序。** C++20 起 `requires` 子句可以写在模板参数列表之后（`template <typename T> requires C<T> auto f(T) -> R`），也可以作为尾置约束写在尾置返回类型**之后**（`auto f(T) -> R requires C<T>`），不能插在参数列表和 `-> R` 之间。
 
 ## 库联动
 
@@ -115,7 +115,7 @@ int main() {
 - **SFINAE 与 detection idiom**：探测成员是否存在时，尾置返回是标准写法。
 - **`std::declval`**：在 `decltype` 中构造参数类型的值，不需要真实对象。
 - **`decltype(auto)`**：C++14 的补充，保留表达式的引用与 cv，适合简化函数体推导。
-- **`noexcept` 说明符**：写在尾置返回之后，顺序错误是常见编译错误。
+- **`noexcept` 说明符**：写在参数列表之后、尾置返回 `->` 之前（`auto f(...) noexcept -> T`），顺序写反会编译错误。
 - **spdlog / fmt / drogon**：分别展示表达式推导、风格统一与 SFINAE 探测三类用法。
 
 ## 横向对比

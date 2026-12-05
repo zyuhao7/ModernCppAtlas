@@ -92,7 +92,7 @@ int main() {
 
 场景 1 的两个 `twice` 用互斥的 `enable_if` 条件：整型走 `value + value`，浮点走 `value * 2`，调用点由实参类型决定重载，结果是 `42` 与 `3`。场景 2 同时查询内置特征与自定义偏特化：`is_integral<int>` 为真，`is_pointer_to_const<const int*>` 命中 `const T*` 特化，而裸指针 `int*` 落回主模板。场景 3 用 `static_assert` 固定 `decay` 的两条性质：去掉引用与顶层 `const` 后是 `int`，数组 `int[3]` 退化成 `int*`。场景 4 是对照组：`remove_reference<const int&>` 只去引用，结果仍是 `const int`，说明它比 `decay` 更精确。场景 5 展示 `conditional` 按指针宽度选择 `word_t`，并用 `is_convertible` 区分“可以隐式转换”和“不能”：`int` 到 `double` 为真，`std::string` 到 `int` 为假。
 
-`::value` 是 C++11 的取值方式；C++14 起多数特征提供变量模板 `_v`（如 `std::is_same_v<T, U>`），C++14 起变换类特征提供别名 `_t`（如 `std::decay_t<T>`）。
+`::value` 是 C++11 的取值方式；C++14 起变换类特征提供别名模板 `_t`（如 `std::decay_t<T>`），C++17 起查询类特征提供变量模板 `_v`（如 `std::is_same_v<T, U>`）。
 
 ## 进阶用法
 
@@ -124,7 +124,7 @@ int main() {
 
 **特征结果不一定是布尔。** `conditional`、`enable_if` 等变换类特征通过 `::type` 给类型；直接取 `::value` 会编译失败。
 
-**C++11 没有 `_v` / `_t` 别名。** 变量模板和别名模板是 C++14 起逐步加入的；写 C++11 兼容代码时要使用 `::value` 和 `typename ...::type`。
+**C++11 没有 `_t` / `_v` 辅助别名。** 别名模板 `_t` 在 C++14 加入，变量模板 `_v` 在 C++17 加入；写 C++11 兼容代码时要使用 `::value` 和 `typename ...::type`。
 
 **错误信息可能很长。** 深层 SFINAE 失败会打印整条重载候选链；C++20 concepts 能显著改善诊断。
 
@@ -149,4 +149,4 @@ int main() {
 | 运行时 `typeid`   | 运行期   | 不适用     | 少     | 丢失编译期信息，依赖 RTTI          |
 | 手写模板特化      | 编译期   | 取决于写法 | 多     | 每个类型重复模板骨架               |
 
-跨标准演进：C++11 通过 N1424 把 Boost 风格的类型特征纳入标准库；C++14 增加 `_t` 别名与变量模板 `_v`；C++17 增加 `bool_constant`、`conjunction`/`disjunction`/`negation`；C++20 的 concepts 在其上提供更直接的约束语法。
+跨标准演进：C++11 通过 N1424 把 Boost 风格的类型特征纳入标准库；C++14 增加 `_t` 别名模板；C++17 增加变量模板 `_v`、`bool_constant` 以及 `conjunction`/`disjunction`/`negation`；C++20 的 concepts 在其上提供更直接的约束语法。

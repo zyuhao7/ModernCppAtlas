@@ -113,7 +113,7 @@ int main() {
 
 - **mold**：链接器在参数解析与 glob 匹配的热路径上直接使用这些谓词，避免临时字符串与手写索引运算。
 - **fmt / spdlog**：格式化库内部有各自的 `string_view` 兼容层；把用户输入转成 `std::string_view` 后再做前缀判断，可以同时适配两套实现。代价是视图生命周期必须覆盖调用。
-- **nlohmann/json**：JSON Pointer 有自己的 `contains` 语义，和容器/字符串的 `contains` 不同名同义；混用时以类型为准，不要按名字推断行为。
+- **nlohmann/json**：JSON Pointer 有自己的 `contains` 语义，和容器/字符串的 `contains` 同名不同义；混用时以类型为准，不要按名字推断行为。
 - **与 ranges 的分工**：`erase_if` 处理容器原地删除；`views::filter` 只做惰性视图，不修改底层数据。需要保留原容器时用视图，需要真正移除时用 `erase_if`。
 
 ## 横向对比

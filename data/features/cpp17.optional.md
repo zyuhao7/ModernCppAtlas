@@ -106,7 +106,7 @@ int main() {
 
 - **空状态解引用是未定义行为。** `*opt` 不抛异常；只有 `value()` 会抛。
 - **`optional<bool>` 的双重真值。** `if (opt)` 检查是否装载，`if (*opt)` 检查装载的值；两者不要混。
-- **`value_or` 会复制默认值。** 对昂贵类型，`value_or(T{})` 即使有值也可能构造临时对象；用 `value_or` 的引用重载或先判断。
+- **`value_or` 按值返回且总是先求值默认实参。** 对昂贵类型，`value_or(T{})` 即使有值也会先构造临时默认值，且结果按值返回；想避免构造与拷贝，应先用 `if (opt)` / `has_value()` 判断，或在 C++23 使用惰性的 `or_else`。
 - **`optional<T>` 不传播 `const`。** `const optional<T>` 的 `operator*` 返回 `const T&`，但 `optional<const T>` 是另一种类型；不要用后者表达“只读值”。
 - **比较不会短路求值。** `opt == expensive()` 在空状态下仍可能构造 `expensive()`；需要短路时先检查 `has_value()`。
 - **`emplace` 后旧值不可恢复。** 构造函数抛异常时 `optional` 为空，不提供回滚。

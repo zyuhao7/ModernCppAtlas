@@ -103,7 +103,7 @@ void wrapper(std::string_view tag,
 
 **没有统一的流输出。** `std::source_location` 不提供 `operator<<`；要直接打印，需要自定义格式化器、`std::format` 的 formatter，或手动拼接四个字段。
 
-**拷贝很便宜，但不要保存悬垂引用。** `source_location` 是值类型，按值或 `const&` 传递都可以；保存 `file_name()` 返回的 `const char*` 时，要确认它指向的字符串生命周期覆盖使用范围。
+**拷贝很便宜，字符串具有静态存储期。** `source_location` 是轻量值类型，按值或 `const&` 传递都可以；`file_name()` 与 `function_name()` 返回指向静态存储期空终止字符串的指针，不会随 `source_location` 对象销毁而悬垂。
 
 **特性支持要检测。** 使用 `__cpp_lib_source_location` 判断 `<source_location>` 是否可用；Clang 15 只有部分支持，16 才完整，不能只看 `__cplusplus` 的值。
 
