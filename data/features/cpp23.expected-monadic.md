@@ -123,6 +123,7 @@ int main() {
 - **`.value()` 会抛异常。** 没有值时抛 `std::bad_expected_access`；不打算处理异常时先用 `has_value()`、`value_or()` 或 `operator bool` 判断。
 - **`operator*` 不检查状态。** 对没有值的 `expected` 解引用是未定义行为；`operator->` 同理。
 - **回调按值捕获要谨慎。** 链上的回调通常按值捕获配置指针等轻量对象；捕获大对象或引用时要确认生命周期覆盖整条链。
+- **编译器支持不等于标准库可用。** Clang 17/18 搭配旧版 libstdc++ 时可能没有定义 `__cpp_lib_expected`，monadic 操作随之缺失；示例用特性测试宏回退到显式分支，移植时先检查宏。
 - **C++23 才有。** GCC 13、Clang 17、MSVC 19.36 起提供 monadic 操作；C++17 项目只能用 `tl::expected` 等兼容库。
 
 ## 库联动
