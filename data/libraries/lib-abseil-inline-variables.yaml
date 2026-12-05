@@ -1,0 +1,10 @@
+id: lib-abseil-inline-variables
+library: abseil/abseil-cpp
+feature: cpp17.inline-variables
+pattern: 在头文件中用 inline constexpr 共享缓冲区尺寸常量并用 inline 引用别名标准标签对象
+benefit: 头文件自足且跨翻译单元保持单一实体地址，免去额外 .cc 定义文件与 ODR 冲突
+cost: 需 C++17 以上；非 constexpr 的 inline 全局变量仍存在跨翻译单元初始化顺序风险
+evidence:
+  - ev-abseil-inline-vars-inplace-002
+  - ev-abseil-inline-vars-buffer-sizes-003
+example: examples/cpp17/inline_variables.cpp

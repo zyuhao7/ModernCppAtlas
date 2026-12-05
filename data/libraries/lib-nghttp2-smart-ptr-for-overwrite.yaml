@@ -1,0 +1,11 @@
+id: lib-nghttp2-smart-ptr-for-overwrite
+library: nghttp2/nghttp2
+feature: cpp20.smart-ptr-for-overwrite
+pattern: 为 HTTP/3 帧、QUIC Retry 令牌与 TLS 会话序列化缓冲区使用 make_unique_for_overwrite<uint8_t[]>
+benefit: 跳过即将被完整覆盖字节数组的零初始化开销，同时保留 unique_ptr 的异常安全释放
+cost: 未写入前的元素值为未确定值，若忘记覆盖全部范围就读取会直接触发未定义行为
+evidence:
+  - ev-nghttp2-unique-for-overwrite-http3-001
+  - ev-nghttp2-unique-for-overwrite-retry-002
+  - ev-nghttp2-unique-for-overwrite-session-003
+example: examples/cpp20/smart_ptr_for_overwrite.cpp

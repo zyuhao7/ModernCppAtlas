@@ -1,0 +1,11 @@
+id: lib-hyprland-ranges-fold
+library: hyprwm/Hyprland
+feature: cpp23.ranges-fold
+pattern: 用 std::ranges::fold_left 将 IPC 选项与通知图标范围折叠为 JSON 或纯文本输出字符串
+benefit: 直接消费 range 而无需手写迭代器循环，配合 std::plus 或回调即可复用同一折叠骨架
+cost: 需 C++23 支持；在折叠回调中反复拼接字符串时仍需关注临时分配与内存增长开销
+evidence:
+  - ev-hyprland-ranges-fold-json-001
+  - ev-hyprland-ranges-fold-plain-002
+  - ev-hyprland-ranges-fold-icons-003
+example: examples/cpp23/ranges_fold.cpp

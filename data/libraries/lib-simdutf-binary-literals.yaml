@@ -1,0 +1,11 @@
+id: lib-simdutf-binary-literals
+library: simdutf/simdutf
+feature: cpp14.binary-literals
+pattern: 在 UTF-8 校验位图、Base64 高两位分支与 UTF-16 打包掩码中直接使用 0b 二进制字面量
+benefit: 源码中的位段掩码与编码规范位图一一对应，显著降低十六进制心算换算错误
+cost: 较长位串缺少单引号数字分隔符时会降低可读性，常需与 C++14 数字分隔符配合使用
+evidence:
+  - ev-simdutf-binary-masks-001
+  - ev-simdutf-binary-base64-002
+  - ev-simdutf-binary-utf32-003
+example: examples/cpp14/binary_literals.cpp

@@ -1,0 +1,11 @@
+id: lib-json-ranges
+library: nlohmann/json
+feature: cpp20.ranges
+pattern: 为 iteration_proxy 特化 enable_borrowed_range 并验证容器迭代器满足 ranges concept
+benefit: 让 JSON 对象与 items() 视图直接接入 views::reverse 等标准范围适配器而免于悬空阻断
+cost: 借用范围承诺要求底层 JSON 对象在迭代期间保持存活，迭代器类别需严格满足概念约束
+evidence:
+  - ev-json-ranges-borrowed-001
+  - ev-json-ranges-concepts-test-002
+  - ev-json-ranges-reverse-view-test-003
+example: examples/cpp20/ranges.cpp

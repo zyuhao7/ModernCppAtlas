@@ -1,0 +1,11 @@
+id: lib-abseil-constexpr-lambda
+library: abseil/abseil-cpp
+feature: cpp17.constexpr-lambda
+pattern: 用立即调用的 constexpr lambda 在编译期生成转义表，并包裹常量求值算法测试
+benefit: 把局部初始化逻辑留在变量定义处，无需额外命名辅助函数即可在编译期求值
+cost: lambda 体受常量表达式规则约束，复杂逻辑报错时诊断信息较难追踪
+evidence:
+  - ev-abseil-constexpr-lambda-escape-001
+  - ev-abseil-constexpr-lambda-for-each-002
+  - ev-abseil-constexpr-lambda-copy-003
+example: examples/cpp17/constexpr_lambda.cpp

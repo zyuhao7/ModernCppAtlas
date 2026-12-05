@@ -1,0 +1,10 @@
+id: lib-fmt-if-constexpr
+library: fmtlib/fmt
+feature: cpp17.if-constexpr
+pattern: 在编译期格式串解析中用 if constexpr 区分参数包边界与命名参数分支
+benefit: 未命中分支在编译期丢弃，无需 SFINAE 重载或标签分发即可在同一函数内处理异构类型
+cost: 每个格式串与参数组合都会生成独立实例化，可能增加编译耗时与目标文件体积
+evidence:
+  - ev-fmt-if-constexpr-pack-guard-001
+  - ev-fmt-if-constexpr-named-arg-002
+example: examples/cpp17/if_constexpr.cpp

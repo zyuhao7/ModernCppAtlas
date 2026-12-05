@@ -1,0 +1,11 @@
+id: lib-mold-scoped-lock
+library: rui314/mold
+feature: cpp17.scoped-lock
+pattern: 在 TBB 并行阶段用 std::scoped_lock 按符号或输出流加锁保护共享状态
+benefit: 作用域结束自动解锁且多锁免死锁，把并行扫描与细粒度同步组合在一起
+cost: 不支持中途手动解锁或配合条件变量等待；细粒度锁仍需控制临界区长度
+evidence:
+  - ev-mold-scoped-lock-emit-001
+  - ev-mold-scoped-lock-symbol-merge-002
+  - ev-mold-scoped-lock-parallel-export-003
+example: examples/cpp17/scoped_lock.cpp

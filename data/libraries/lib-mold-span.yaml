@@ -1,0 +1,11 @@
+id: lib-mold-span
+library: rui314/mold
+feature: cpp20.span
+pattern: 在重定位表、输出分块与压缩缓冲区之间用 std::span 传递连续字节切片
+benefit: 把“指针 + 长度”收敛为单一参数，切片操作零拷贝并自带边界长度
+cost: 不拥有底层存储，底层缓冲区扩容或释放后 span 会立即悬空
+evidence:
+  - ev-mold-span-split-001
+  - ev-mold-span-relocations-002
+  - ev-mold-span-buffer-003
+example: examples/cpp20/span.cpp

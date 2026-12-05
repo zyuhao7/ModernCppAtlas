@@ -1,0 +1,11 @@
+id: lib-drogon-coroutines
+library: drogonframework/drogon
+feature: cpp20.coroutines
+pattern: 用自定义 Task<> 与 co_await 把 HTTP 处理器、过滤器与 WebSocket 回调串联为协程链
+benefit: 以同步直觉编写异步网络与数据库流程，消除多层回调嵌套与状态机样板
+cost: 协程帧通常伴随堆分配；暂停点跨越的引用与局部变量极易悬空，且调试栈较复杂
+evidence:
+  - ev-drogon-coroutine-binder-001
+  - ev-drogon-coroutine-filter-002
+  - ev-drogon-coroutine-websocket-003
+example: examples/cpp20/coroutines.cpp
