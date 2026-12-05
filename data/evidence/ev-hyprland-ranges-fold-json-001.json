@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-fold-json-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/ipc/s1/Commands.cpp",
+  "lines": "414-416",
+  "feature": "cpp23.ranges-fold",
+  "pattern": "IPC 标签序列用 ranges::fold_left 拼成 JSON 数组文本",
+  "why_typical": "fold_left 直接接收范围、初值和合并函数；JSON 引号与分隔符的细节留在回调里，调用点没有手写循环和迭代器。",
+  "excerpt": "    if (format == eHyprCtlOutputFormat::FORMAT_JSON)\n        return std::ranges::fold_left(tags, std::string(),\n                                      [](const std::string& a, const std::string& b) { return a.empty() ? std::format(\"\\\"{}\\\"\", b) : std::format(\"{}, \\\"{}\\\"\", a, b); });",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产 IPC 查询路径；JSON 与纯文本两种输出共用同一份标签范围。"
+}

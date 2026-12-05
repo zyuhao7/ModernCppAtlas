@@ -1,0 +1,6 @@
+[1] doubled: 42
+[2] halved: 6
+[3] parse error: not an integer: abc
+[4] range error: not positive: 0
+[5] recovered: 7
+[6] mapped error: invalid input: not positive: 0

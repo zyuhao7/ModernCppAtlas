@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-fold-plain-002",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/ipc/s1/Commands.cpp",
+  "lines": "418-418",
+  "feature": "cpp23.ranges-fold",
+  "pattern": "纯文本模式用 fold_left 拼接逗号分隔标签",
+  "why_typical": "同一范围在不同输出格式下用不同合并函数；fold_left 的初值为空字符串，第一项不加分隔符的逻辑由回调处理。",
+  "excerpt": "        return std::ranges::fold_left(tags, std::string(), [](const std::string& a, const std::string& b) { return a.empty() ? b : std::format(\"{}, {}\", a, b); });",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产 IPC 查询路径；与 JSON 分支共享输入范围，仅替换合并策略。"
+}

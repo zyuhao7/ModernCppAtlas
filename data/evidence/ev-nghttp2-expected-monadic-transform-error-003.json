@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-expected-monadic-transform-error-003",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/shrpx_config.cc",
+  "lines": "3196-3202",
+  "feature": "cpp23.expected-monadic",
+  "pattern": "成功路径用 transform、失败路径用 transform_error 统一补充日志",
+  "why_typical": "同一条链分别处理值通道和错误通道，错误类型保持 Error 不变；调用方仍拿到结构化错误，日志只在错误分支执行。",
+  "excerpt": "    return Log::get_severity_level_by_name(optarg)\n      .transform([config](auto &&r) { config->logging.severity = r; })\n      .transform_error([opt, optarg](auto &&err) {\n        Log{ERROR} << opt << \": Invalid severity level: \" << optarg;\n\n        return err;\n      });",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产日志级别解析路径；transform_error 保留原错误并附带上下文化日志。"
+}

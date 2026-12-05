@@ -418,6 +418,7 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 - 第三十四批加入 `cpp14.digit-separators`（mold 2 条、mp-units 1 条）、`cpp20.using-enum`（Hyprland/mp-units/glaze 各 1 条）与 `cpp17.uninitialized-memory`（abseil 1 条、glaze 2 条），均按 A 级编写，带可运行示例。
 - 第三十五批加入 `cpp20.char8-t`（fmt/nlohmann/mp-units 各 1 条）、`cpp23.string-contains`（Hyprland 3 条）与 `cpp23.ranges-contains`（Hyprland 3 条），均按 A 级编写，带可运行示例。
 - 第三十六批加入 `cpp14.relaxed-constexpr`（fmt/mp-units/glaze 各 1 条）、`cpp17.weak-from-this`（drogon/nano-node/glaze 各 1 条）与 `cpp20.smart-ptr-for-overwrite`（nghttp2 3 条），均按 A 级编写，带可运行示例。
+- 第三十七批加入 `cpp23.expected-monadic`（nghttp2 3 条）、`cpp23.ranges-fold`（Hyprland 3 条）与 `cpp17.has-unique-object-representations`（Hyprland/abseil/glaze 各 1 条），均按 A 级编写，带可运行示例。
 - 退出标准：月度证据刷新跑通一次；20 个最常用特性有完整进阶用法。
 
 ### M4 · C++23/26（新增 150–250 人时）
