@@ -84,6 +84,9 @@ int main() {
 }
 
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_expected >= 202211L"
+#endif
 
 // 缺少 std::expected 的单子操作时，用普通结构体演示同样的六个场景。
 

@@ -87,12 +87,28 @@ jobs:
         run: uv sync --frozen
 
       - name: Compile and run examples (${{ matrix.compiler }})
-        run: uv run tools/verify_examples.py --compiler ${{ matrix.compiler }} --run
+        # libstdc++ 14 does not yet implement P1206R7 (__cpp_lib_containers_ranges);
+        # require real std paths on g++-14 for every other example.
+        run: |
+          if [ "${{ matrix.compiler }}" = "g++-14" ]; then
+            uv run tools/verify_examples.py --compiler ${{ matrix.compiler }} --run --require-std \
+              --allow-fallback examples/cpp23/from_range.cpp
+          else
+            uv run tools/verify_examples.py --compiler ${{ matrix.compiler }} --run
+          fi
 
       - name: Compile article snippets (${{ matrix.compiler }})
-        # Clang 18 with libstdc++ hides std::expected behind __cpp_concepts.
-        if: matrix.compiler == 'g++-14'
-        run: uv run tools/check_snippets.py --compiler ${{ matrix.compiler }}
+        # Clang 18 with libstdc++ hides std::expected behind __cpp_concepts,
+        # so exclude the two std::expected feature pages on clang++-18 while
+        # still checking all other snippets.
+        run: |
+          if [ "${{ matrix.compiler }}" = "g++-14" ]; then
+            uv run tools/check_snippets.py --compiler ${{ matrix.compiler }}
+          else
+            uv run tools/check_snippets.py --compiler ${{ matrix.compiler }} \
+              --exclude cpp23.expected \
+              --exclude cpp23.expected-monadic
+          fi
 
       - name: Build examples with make (${{ matrix.compiler }})
         run: make examples CXX=${{ matrix.compiler }}

@@ -11,6 +11,10 @@ int main() {
   auto squares = numbers | std::views::transform([](int n) { return n * n; }) |
                  std::ranges::to<std::vector<int>>();
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error \
+    "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_ranges_to_container >= 202202L"
+#endif
   std::vector<int> squares;
   for (int n : numbers) squares.push_back(n * n);
 #endif
@@ -28,6 +32,10 @@ int main() {
     __cpp_lib_ranges_to_container >= 202202L
   auto words = fields | std::ranges::to<std::vector<std::string>>();
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error \
+    "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_ranges_to_container >= 202202L"
+#endif
   std::vector<std::string> words;
   for (const auto &word : fields) words.push_back(word);
 #endif

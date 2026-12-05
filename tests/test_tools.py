@@ -910,5 +910,56 @@ class StaleValidationTests(unittest.TestCase):
         self.assertTrue(any("only valid for stale" in error for error in errors))
 
 
+class ExampleAndSnippetHardeningTests(unittest.TestCase):
+    def test_verify_examples_adds_require_std_define(self) -> None:
+        verify_examples = load_tool("verify_examples")
+        default_cmd = verify_examples.build_compile_command(
+            "g++-14", "c++23", Path("a.cpp"), Path("a")
+        )
+        strict_cmd = verify_examples.build_compile_command(
+            "g++-14", "c++23", Path("a.cpp"), Path("a"), require_std=True
+        )
+        self.assertNotIn("-DMODERN_CPP_ATLAS_REQUIRE_STD", default_cmd)
+        self.assertIn("-DMODERN_CPP_ATLAS_REQUIRE_STD", strict_cmd)
+
+    def test_verify_examples_resolves_and_validates_allowed_fallbacks(self) -> None:
+        verify_examples = load_tool("verify_examples")
+        sample = ROOT / "examples" / "cpp23" / "from_range.cpp"
+        resolved = verify_examples.resolve_allowed_fallbacks(
+            [sample], ["examples/cpp23/from_range.cpp"]
+        )
+        self.assertEqual(resolved, {sample})
+        with self.assertRaises(ValueError):
+            verify_examples.resolve_allowed_fallbacks(
+                [sample], ["examples/cpp23/nonexistent.cpp"]
+            )
+
+    def test_every_fallback_example_guards_with_require_std(self) -> None:
+        examples_dir = ROOT / "examples"
+        for path in sorted(examples_dir.rglob("*.cpp")):
+            text = path.read_text(encoding="utf-8")
+            if "\n#else\n" in text:
+                self.assertIn(
+                    "MODERN_CPP_ATLAS_REQUIRE_STD",
+                    text,
+                    f"{path.relative_to(ROOT)} has #else fallback without REQUIRE_STD guard",
+                )
+
+    def test_check_snippets_excludes_known_features_and_rejects_unknown(self) -> None:
+        check_snippets = load_tool("check_snippets")
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "_template.md").write_text("", encoding="utf-8")
+            (directory / "cpp20.span.md").write_text("", encoding="utf-8")
+            (directory / "cpp23.expected.md").write_text("", encoding="utf-8")
+            selected, skipped = check_snippets.select_feature_files(
+                directory, ["cpp23.expected"]
+            )
+            self.assertEqual([p.stem for p in selected], ["cpp20.span"])
+            self.assertEqual(skipped, ["cpp23.expected"])
+            with self.assertRaises(ValueError):
+                check_snippets.select_feature_files(directory, ["cpp23.missing"])
+
+
 if __name__ == "__main__":
     unittest.main()

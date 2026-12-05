@@ -43,6 +43,9 @@ int main() {
 #if defined(__cpp_lib_unreachable) && __cpp_lib_unreachable >= 202202L
   std::cout << "[5] std::unreachable available = true\n";
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_unreachable >= 202202L"
+#endif
   std::cout << "[5] std::unreachable available = false\n";
 #endif
 
