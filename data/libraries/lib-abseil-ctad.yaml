@@ -1,0 +1,11 @@
+id: lib-abseil-ctad
+library: abseil/abseil-cpp
+feature: cpp17.ctad
+pattern: 为 FunctionRef、Cleanup、Overload 提供显式推导指引，从实参直接推导包装类型
+benefit: 调用点省去冗长模板实参和辅助 make_* 工厂函数，提升高阶组合写法可读性
+cost: 显式指引需要随构造函数同步维护；部分特化或隐式转换场景易推导出意外类型
+evidence:
+  - ev-abseil-ctad-function-ref-001
+  - ev-abseil-ctad-cleanup-002
+  - ev-abseil-ctad-overload-003
+example: examples/cpp17/ctad.cpp

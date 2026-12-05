@@ -1,0 +1,11 @@
+id: lib-drogon-any
+library: drogonframework/drogon
+feature: cpp17.any
+pattern: 用 std::any 存储请求属性、视图数据与会话中的开放异构业务对象
+benefit: 允许业务层和插件在不修改框架类型的前提下存取任意可拷贝类型
+cost: 大对象触发堆分配；取回时需精确匹配类型并依赖 RTTI，类型不符抛出 bad_any_cast
+evidence:
+  - ev-drogon-any-attributes-001
+  - ev-drogon-any-view-data-typecheck-002
+  - ev-drogon-any-session-modify-003
+example: examples/cpp17/any.cpp

@@ -1,0 +1,11 @@
+id: lib-mold-move-semantics
+library: rui314/mold
+feature: cpp11.move-semantics
+pattern: 用按值接收再 std::move 的 sink 参数与移动转移 unique_ptr 和局部 vector
+benefit: 避免大容器整份拷贝并明确所有权转交，同时减少左值/右值重载数量
+cost: 被移动对象仅保证有效但状态未指定，误用已移动变量会引发静默逻辑错误
+evidence:
+  - ev-mold-move-sink-ctor-001
+  - ev-mold-move-unique-member-002
+  - ev-mold-move-vector-arg-003
+example: examples/cpp11/move_semantics.cpp

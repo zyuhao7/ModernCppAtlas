@@ -1,0 +1,11 @@
+id: lib-json-spaceship
+library: nlohmann/json
+feature: cpp20.spaceship
+pattern: 为 basic_json、json_pointer 与 value_t 实现 operator<=>，统一表达部分序与类型序比较
+benefit: 用单个三路比较函数替代多组关系运算符样板，同时保留不同 JSON 类型不可比的语义
+cost: C++20 以下仍需保留手工关系运算符兼容分支；返回 partial_ordering 时需注意 unordered 语义
+evidence:
+  - ev-json-spaceship-pointer-001
+  - ev-json-spaceship-value-type-002
+  - ev-json-spaceship-basic-json-003
+example: examples/cpp20/spaceship.cpp

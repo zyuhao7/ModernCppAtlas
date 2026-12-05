@@ -1,0 +1,11 @@
+id: lib-mold-variant
+library: rui314/mold
+feature: cpp17.variant
+pattern: 用 std::variant<Symbol *, u64> 表示 --defsym 的符号或数值右值，按活动成员分派
+benefit: 替代手工 tagged union，类型安全且无堆分配，解析与求值阶段共享同一数据模型
+cost: 占用最大备选类型尺寸加标签；每次访问需通过 std::get_if 或 std::visit 分派
+evidence:
+  - ev-mold-variant-defsym-parse-001
+  - ev-mold-variant-get-if-value-002
+  - ev-mold-variant-reference-filter-003
+example: examples/cpp17/variant.cpp

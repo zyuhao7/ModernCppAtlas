@@ -1,0 +1,11 @@
+id: lib-stdexec-pmr
+library: NVIDIA/stdexec
+feature: cpp17.pmr
+pattern: 将 CUDA 固定页内存、设备内存与上游单调缓冲封装为 memory_resource 子类供执行器复用
+benefit: 异构内存策略通过统一多态接口接入容器，不把分配器类型写死进容器模板参数
+cost: 分配与释放经过虚函数派发；容器不拥有资源对象，资源寿命必须长于所有关联容器
+evidence:
+  - ev-stdexec-pmr-pinned-resource-001
+  - ev-stdexec-pmr-gpu-resource-002
+  - ev-stdexec-pmr-monotonic-upstream-003
+example: examples/cpp17/pmr.cpp

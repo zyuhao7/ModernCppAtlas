@@ -294,12 +294,17 @@ def build_libraries_page(
 ) -> None:
     if not libraries:
         return
+    ordered = sorted(
+        libraries,
+        key=lambda card: (card["library"].lower(), card["feature"], card["id"]),
+    )
+    by_library: dict[str, list[dict]] = defaultdict(list)
     rows = [
         "| 库 | 特性 | 模式 | 收益 | 代价 | 证据 |",
         "|---|---|---|---|---|---|",
     ]
-    sections = []
-    for card in libraries:
+    for card in ordered:
+        by_library[card["library"]].append(card)
         meta = features.get(card["feature"], {})
         title = meta.get("title", card["feature"])
         links = " · ".join(
@@ -311,26 +316,38 @@ def build_libraries_page(
             f"{cell(card['pattern'])} | {cell(card['benefit'])} | "
             f"{cell(card['cost'])} | {links} |"
         )
-        example = card["example"]
-        example_line = (
-            f"[{example}]({repo_url}/blob/{branch}/{example})"
-            if example
-            else "无独立示例"
-        )
-        sections.append(
-            f"## {card['library']} × {title}\n\n"
-            f"- 模式：{card['pattern']}\n"
-            f"- 收益：{card['benefit']}\n"
-            f"- 代价：{card['cost']}\n"
-            f"- 特性页：[{title}](../features/{card['feature']}.md)\n"
-            f"- 证据：{links}\n"
-            f"- 示例：{example_line}\n"
-        )
+    sections = []
+    for library_name, cards in by_library.items():
+        card_blocks = []
+        for card in cards:
+            meta = features.get(card["feature"], {})
+            title = meta.get("title", card["feature"])
+            links = " · ".join(
+                f"[{evidence_id}](../evidence/{evidence_id}.md)"
+                for evidence_id in card["evidence"]
+            )
+            example = card["example"]
+            example_line = (
+                f"[{example}]({repo_url}/blob/{branch}/{example})"
+                if example
+                else "无独立示例"
+            )
+            card_blocks.append(
+                f"### {title}\n\n"
+                f"- 模式：{card['pattern']}\n"
+                f"- 收益：{card['benefit']}\n"
+                f"- 代价：{card['cost']}\n"
+                f"- 特性页：[{title}](../features/{card['feature']}.md)\n"
+                f"- 证据：{links}\n"
+                f"- 示例：{example_line}\n"
+            )
+        sections.append(f"## {library_name}\n\n" + "\n".join(card_blocks))
     write(
         OUT_DIR / "libraries" / "index.md",
         "# 库联动\n\n"
+        f"共收录 **{len(by_library)} 个开源库**的 **{len(ordered)} 张库联动卡片**，"
         "记录库如何把语言特性落到生产需求上，收益与代价并列；"
-        "每张卡片都指向固定 commit 的证据页。\n\n"
+        "每张卡片都指向固定 commit 的证据页，可按开源库反查相关特性与证据。\n\n"
         + "\n".join(rows)
         + "\n\n"
         + "\n".join(sections),
