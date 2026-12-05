@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-weak-from-this-websocket-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/net/websocket_client.hpp",
+  "lines": "269-275",
+  "feature": "cpp17.weak-from-this",
+  "pattern": "异步解析回调捕获 weak_from_this，回调进入后 lock 并检查客户端是否已销毁",
+  "why_typical": "resolver 的回调由 IO 线程异步调用，客户端可能已经析构；weak_self 不拥有对象，lock 为空时回调直接返回。",
+  "excerpt": "            std::weak_ptr<impl> weak_self = weak_from_this();\n\n            resolver_->async_resolve(\n               url.host, std::to_string(url.port),\n               [weak_self, url](std::error_code ec, asio::ip::tcp::resolver::results_type results) {\n                  auto self = weak_self.lock();\n                  if (!self) return; // Client was destroyed",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产网络客户端头文件；weak_self 只在 async_resolve 回调作用域内使用。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-fmt-relaxed-constexpr-parse-text-001",
+  "repo": "fmtlib/fmt",
+  "commit": "1be298e1bd68957e4cd352e1f676f00e07dcfb57",
+  "path": "include/fmt/compile.h",
+  "lines": "262-268",
+  "feature": "cpp14.relaxed-constexpr",
+  "pattern": "constexpr 解析函数用循环扫描格式串中的花括号位置",
+  "why_typical": "循环、局部变量和提前 break 在 C++11 constexpr 中都不允许；C++14 放宽后，格式化字符串解析可以直接在编译期逐字符扫描。",
+  "excerpt": "template <typename Char>\nconstexpr auto parse_text(basic_string_view<Char> str, size_t pos) -> size_t {\n  for (size_t size = str.size(); pos != size; ++pos) {\n    if (str[pos] == '{' || str[pos] == '}') break;\n  }\n  return pos;\n}",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产编译期格式串解析器；parse_text 的结果参与后续模板实例化。"
+}

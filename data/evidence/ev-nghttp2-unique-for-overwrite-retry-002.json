@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-unique-for-overwrite-retry-002",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/shrpx_quic_connection_handler.cc",
+  "lines": "537-541",
+  "feature": "cpp20.smart-ptr-for-overwrite",
+  "pattern": "生成 QUIC Retry 包时按令牌长度分配未初始化字节缓冲",
+  "why_typical": "Retry 令牌长度由 ngtcp2 实际写出的字节数决定，缓冲区马上被 copy_n 覆盖；默认初始化在这里没有语义，for_overwrite 只负责容量。",
+  "excerpt": "  auto retrylen = as_unsigned(nwrite);\n  auto retry = std::make_unique_for_overwrite<uint8_t[]>(retrylen);\n\n  std::ranges::copy_n(std::ranges::begin(buf), as_signed(retrylen),\n                      retry.get());",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产连接建立路径；retry 缓冲只在发送期间存活，内容由加密栈写入。"
+}

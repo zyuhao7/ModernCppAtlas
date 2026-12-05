@@ -1,0 +1,21 @@
+{
+  "id": "ev-drogon-weak-from-this-mysql-001",
+  "repo": "drogonframework/drogon",
+  "commit": "3aae769cc405cf5abb9d477675c6430924f02c7c",
+  "path": "orm_lib/src/mysql_impl/MysqlConnection.cc",
+  "lines": "108-114",
+  "feature": "cpp17.weak-from-this",
+  "pattern": "异步回调前用 weak_from_this 取得弱引用，回调执行时 lock 检查连接是否存活",
+  "why_typical": "连接由 shared_ptr 管理，排入事件循环的 lambda 不能延长生命周期；保存 weak_ptr 再 lock，连接先销毁时回调安全退出。",
+  "excerpt": "    std::weak_ptr<MysqlConnection> weakThis = weak_from_this();\n    loop_->queueInLoop([weakThis]() {\n        // The connection may have been destroyed before this callback ran\n        // (e.g. the owning client was released while still connecting).\n        auto thisPtr = weakThis.lock();\n        if (!thisPtr)\n            return;",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产数据库连接初始化；回调可能晚于客户端释放执行，注释明确说明该竞态。"
+}

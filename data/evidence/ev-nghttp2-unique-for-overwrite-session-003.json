@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-unique-for-overwrite-session-003",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/h2load.cc",
+  "lines": "1848-1850",
+  "feature": "cpp20.smart-ptr-for-overwrite",
+  "pattern": "序列化 TLS 会话前按长度分配未初始化字节数组",
+  "why_typical": "wolfSSL 的 i2d_SSL_SESSION 会把会话完整写入给定缓冲区，分配时清零毫无用处；for_overwrite 表达“只要存储，不要初始化”。",
+  "excerpt": "  auto data =\n    std::make_unique_for_overwrite<uint8_t[]>(static_cast<size_t>(datalen));\n  auto p = data.get();",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "h2load 生产 CLI；缓冲区随后由 wolfSSL 填充并写文件。"
+}
