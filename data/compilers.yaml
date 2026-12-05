@@ -852,3 +852,21 @@ features:
     msvc: "19.34"
     source: https://en.cppreference.com/w/cpp/compiler_support/23
     checked_at: "2026-12-03"
+  cpp14.relaxed-constexpr:
+    gcc: "5"
+    clang: "3.4"
+    msvc: "19.10"
+    source: https://en.cppreference.com/w/cpp/compiler_support/14
+    checked_at: "2026-12-05"
+  cpp17.weak-from-this:
+    gcc: "7.1"
+    clang: "3.9"
+    msvc: "19.12"
+    source: https://en.cppreference.com/w/cpp/compiler_support/17
+    checked_at: "2026-12-05"
+  cpp20.smart-ptr-for-overwrite:
+    gcc: "11"
+    clang: "16"
+    msvc: "19.28"
+    source: https://en.cppreference.com/w/cpp/compiler_support/20
+    checked_at: "2026-12-05"

@@ -1,0 +1,6 @@
+[1] zero-initialized: 0 0 0 0
+[2] overwrite then fill: 7 7
+[3] single value: 42
+[4] shared string empty: 1, use_count: 1
+[5] make_shared string empty: 1
+[6] bytes: ABC

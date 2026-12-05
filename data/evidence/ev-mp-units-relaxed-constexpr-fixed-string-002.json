@@ -1,0 +1,21 @@
+{
+  "id": "ev-mp-units-relaxed-constexpr-fixed-string-002",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/ext/fixed_string.h",
+  "lines": "96-102",
+  "feature": "cpp14.relaxed-constexpr",
+  "pattern": "constexpr 构造函数用循环把迭代器区间复制进固定长度字符数组",
+  "why_typical": "构造函数体里出现循环和成员写入，这正是 C++14 扩展的用法；同一类型还有 C++20 的 consteval 重载，但区间版本依赖放宽后的 constexpr。",
+  "excerpt": "  template<std::input_iterator It, std::sentinel_for<It> S>\n    requires std::same_as<std::iter_value_t<It>, CharT>\n  constexpr basic_fixed_string(It begin, S end)\n  {\n    MP_UNITS_EXPECTS(std::distance(begin, end) == N);\n    for (auto it = data_; begin != end; ++begin, ++it) *it = *begin;\n  }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产固定长度字符串类型；区间构造函数在编译期填充内部数组。"
+}

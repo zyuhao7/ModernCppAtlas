@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-relaxed-constexpr-popcount-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/util/bit_array.hpp",
+  "lines": "57-64",
+  "feature": "cpp14.relaxed-constexpr",
+  "pattern": "constexpr 成员函数用范围 for 循环累计置位数量",
+  "why_typical": "循环变量与累加状态都必须写在函数体里；C++14 的放宽让位图计数保持普通循环写法，不必退回递归模板或单表达式。",
+  "excerpt": "      constexpr int popcount() const noexcept\n      {\n         int res{};\n         for (const auto item : data) {\n            res += std::popcount(item);\n         }\n         return res;\n      }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产位图工具；popcount 可在常量表达式中调用。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-nano-weak-from-this-ipc-002",
+  "repo": "nanocurrency/nano-node",
+  "commit": "6b5f63ce04c9a1ffe37b8c687fffc1bef941bf98",
+  "path": "nano/node/ipc/ipc_server.cpp",
+  "lines": "291-297",
+  "feature": "cpp17.weak-from-this",
+  "pattern": "把 weak_from_this 捕获进 IPC 异步处理器，延迟操作前先 lock 检查服务器",
+  "why_typical": "异步 RPC 处理可能比服务器对象活得更久；weak_from_this 让处理器观察服务器而不干扰其析构，lock 失败就直接放弃后续动作。",
+  "excerpt": "\t\tauto handler (std::make_shared<nano::json_handler> (node, server.node_rpc_config, body, response_handler_l, [server_w = server.weak_from_this ()] () {\n\t\t\t// TODO: Previously this was stopping node.io_ctx, which was wrong. Investigate what's going on here. Why isn't it using stop_callback passed externally?\n\t\t\t// This is running on the IO thread, so attempting to directly stop the server will cause it to try joining itself.\n\t\t\t// This RPC/IPC system is really badly designed...\n\t\t\tstd::thread ([server_w] () {\n\t\t\t\tstd::this_thread::sleep_for (std::chrono::seconds (1));\n\t\t\t\tif (auto server = server_w.lock ())",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产 IPC 入口；同一表达式里同时创建 json_handler 与延迟线程。"
+}
