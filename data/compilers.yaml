@@ -870,3 +870,21 @@ features:
     msvc: "19.28"
     source: https://en.cppreference.com/w/cpp/compiler_support/20
     checked_at: "2026-12-05"
+  cpp17.has-unique-object-representations:
+    gcc: "7.1"
+    clang: "6"
+    msvc: "19.11"
+    source: https://en.cppreference.com/w/cpp/compiler_support/17
+    checked_at: "2026-12-05"
+  cpp23.expected-monadic:
+    gcc: "13"
+    clang: "17"
+    msvc: "19.36"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-05"
+  cpp23.ranges-fold:
+    gcc: "13"
+    clang: "18"
+    msvc: "19.35"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-05"

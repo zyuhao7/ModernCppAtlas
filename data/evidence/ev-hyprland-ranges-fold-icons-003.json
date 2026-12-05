@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-fold-icons-003",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/notification/NotificationOverlay.cpp",
+  "lines": "20-25",
+  "feature": "cpp23.ranges-fold",
+  "pattern": "通知图标候选序列用 fold_left 与 std::plus 合并字形串",
+  "why_typical": "合并操作用现成的 std::plus，fold_left 把一组字符串视图折叠成单个字符串；结果立即交给 Pango 排版检查。",
+  "excerpt": "    auto eIconBackendChecks = std::array<eIconBackend, 2>{ICONS_BACKEND_NF, ICONS_BACKEND_FA};\n    for (auto iconID : eIconBackendChecks) {\n        auto iconsText = std::ranges::fold_left(ICONS_ARRAY[iconID], std::string(), std::plus<>());\n        pango_layout_set_text(layout, iconsText.c_str(), -1);\n        if (pango_layout_get_unknown_glyphs_count(layout) == 0)\n            return iconID;",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产通知渲染路径；按优先级尝试 Nerd Font 与 FontAwesome 图标。"
+}

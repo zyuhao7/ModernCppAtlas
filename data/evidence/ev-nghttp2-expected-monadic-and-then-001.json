@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-expected-monadic-and-then-001",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/shrpx_config.cc",
+  "lines": "3172-3183",
+  "feature": "cpp23.expected-monadic",
+  "pattern": "配置项解析后用 expected::and_then 校验范围，失败返回 std::unexpected",
+  "why_typical": "parse_uint 返回 std::expected；and_then 把“解析成功后再校验”串成一条链，失败时自动短路，不需要在调用点重复 if (!r) return。",
+  "excerpt": "    return parse_uint<size_t>(opt, optarg)\n      .and_then([config, opt](auto &&r) -> std::expected<void, Error> {\n        if (r > 65530) {\n          Log{ERROR} << opt << \": the number of workers must not exceed 65530\";\n\n          return std::unexpected{Error::INVALID_CONFIG};\n        }\n\n        config->num_worker = r;\n\n        return {};\n      });",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产配置解析路径；and_then 的回调返回 expected<void, Error>，成功分支写入 num_worker，越界分支返回 unexpected。"
+}

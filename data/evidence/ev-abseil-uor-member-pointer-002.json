@@ -1,0 +1,21 @@
+{
+  "id": "ev-abseil-uor-member-pointer-002",
+  "repo": "abseil/abseil-cpp",
+  "commit": "2065f4ded0558c6f89fee67c8e5228feb4eb960e",
+  "path": "absl/hash/internal/hash.h",
+  "lines": "576-581",
+  "feature": "cpp17.has-unique-object-representations",
+  "pattern": "成员指针逐字节哈希前用 static_assert 确认没有填充字节",
+  "why_typical": "哈希直接把成员指针对象表示喂给 combine_contiguous；用特性测试宏加 static_assert，确保当前 ABI 下逐字节读取不会把填充位算进哈希。",
+  "excerpt": "  // On other platforms, we assume that pointers-to-members do not have\n  // padding.\n#ifdef __cpp_lib_has_unique_object_representations\n    static_assert(std::has_unique_object_representations_v<T C::*>);\n#endif  // __cpp_lib_has_unique_object_representations\n    return n;",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产哈希实现；32 位平台有专门分支，其他平台用 trait 断言后逐字节处理。"
+}

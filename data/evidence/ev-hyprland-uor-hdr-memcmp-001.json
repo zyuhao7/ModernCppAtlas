@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-uor-hdr-memcmp-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/render/Renderer.cpp",
+  "lines": "2565-2570",
+  "feature": "cpp17.has-unique-object-representations",
+  "pattern": "逐字节比较 HDR 元数据前用 static_assert 确认结构表示唯一",
+  "why_typical": "memcmp 只有在同值对象字节完全一致时才等价于值比较；static_assert 把这一前提固定在编译期，避免结构体新增填充或成员后悄悄失效。",
+  "excerpt": "static bool hdrMetadataEqual(const hdr_output_metadata& a, const hdr_output_metadata& b) {\n    if (a.metadata_type != b.metadata_type)\n        return false;\n\n    static_assert(std::has_unique_object_representations_v<hdr_metadata_infoframe>);\n    return std::memcmp(&a.hdmi_metadata_type1, &b.hdmi_metadata_type1, sizeof(a.hdmi_metadata_type1)) == 0;",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产 HDR 渲染路径；内核 UAPI 结构体经 static_assert 后才用 memcmp 判等。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-uor-type-hash-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/api/trait.hpp",
+  "lines": "45-53",
+  "feature": "cpp17.has-unique-object-representations",
+  "pattern": "类型哈希把 has_unique_object_representations 作为反射元数据项",
+  "why_typical": "反射层把一组标准类型特征拼进类型签名；表示唯一性直接影响二进制兼容与逐字节比较策略，因此与大小、布局、可析构性并列。",
+  "excerpt": "      std_trait(is_destructible);\n      std_trait(is_trivially_destructible);\n      std_trait(is_nothrow_destructible);\n\n      std_trait(has_unique_object_representations);\n\n      std_trait(is_polymorphic);\n      std_trait(has_virtual_destructor);\n      std_trait(is_aggregate);",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产反射/类型哈希路径；trait 名称会进入编译期类型字符串。"
+}

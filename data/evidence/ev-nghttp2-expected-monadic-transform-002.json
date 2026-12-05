@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-expected-monadic-transform-002",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/shrpx_config.cc",
+  "lines": "3190-3194",
+  "feature": "cpp23.expected-monadic",
+  "pattern": "解析结果用 expected::transform 仅在成功路径写入配置字段",
+  "why_typical": "transform 只在有值时调用回调，错误原样传播；这里回调返回 void，结果自然变成 expected<void, Error>，省去显式错误检查。",
+  "excerpt": "    return parse_uint<size_t>(opt, optarg).transform([config](auto &&r) {\n      auto &http2conf = config->http2;\n      http2conf.upstream.max_concurrent_streams = r;\n      http2conf.downstream.max_concurrent_streams = r;\n    });",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-05",
+  "is_test": false,
+  "notes": "生产 HTTP/2 并发流配置路径；transform 的值变换同时承担副作用写入。"
+}
