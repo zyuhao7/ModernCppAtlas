@@ -559,7 +559,7 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 
 ### 17.2 加固示例回退分支的 CI 校验（P1）
 
-- **现状**：已在全部含 `#else` 回退分支的 C++23 示例中加入 `MODERN_CPP_ATLAS_REQUIRE_STD` 编译期断言，并在 CI 的 `g++-14` 矩阵上强制启用 `--require-std` 与 `-DMODERN_CPP_ATLAS_REQUIRE_STD`；同时在 `clang++-18` 矩阵上恢复了 `check_snippets.py` 检查（仅显式排除受 libstdc++ `__cpp_concepts` 限制的两篇 `std::expected` 条目）。
+- **现状**：已在全部含 `#else` 回退分支的 C++23 示例中加入 `MODERN_CPP_ATLAS_REQUIRE_STD` 编译期断言，并在 CI 的 `g++-14` 矩阵上强制启用 `--require-std`（显式豁免 libstdc++ 14 尚未实现的 `examples/cpp23/from_range.cpp`，该特性在 GCC 15 到位）；同时在 `clang++-18` 矩阵上恢复了 `check_snippets.py` 检查（仅显式排除受 libstdc++ `__cpp_concepts` 限制的两篇 `std::expected` 条目）。
 - **行动项**：
   - [x] 引入显式编译期断言宏（如 `-DMODERN_CPP_ATLAS_REQUIRE_STD`），在 CI 主编译器（GCC 14）上强制要求真实标准库特性宏生效，禁止静默降级到模拟实现。
   - [x] 逐步评估在 Clang 18 矩阵上恢复或部分启用 `check_snippets.py` 检查。

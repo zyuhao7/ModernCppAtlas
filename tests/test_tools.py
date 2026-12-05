@@ -922,6 +922,18 @@ class ExampleAndSnippetHardeningTests(unittest.TestCase):
         self.assertNotIn("-DMODERN_CPP_ATLAS_REQUIRE_STD", default_cmd)
         self.assertIn("-DMODERN_CPP_ATLAS_REQUIRE_STD", strict_cmd)
 
+    def test_verify_examples_resolves_and_validates_allowed_fallbacks(self) -> None:
+        verify_examples = load_tool("verify_examples")
+        sample = ROOT / "examples" / "cpp23" / "from_range.cpp"
+        resolved = verify_examples.resolve_allowed_fallbacks(
+            [sample], ["examples/cpp23/from_range.cpp"]
+        )
+        self.assertEqual(resolved, {sample})
+        with self.assertRaises(ValueError):
+            verify_examples.resolve_allowed_fallbacks(
+                [sample], ["examples/cpp23/nonexistent.cpp"]
+            )
+
     def test_every_fallback_example_guards_with_require_std(self) -> None:
         examples_dir = ROOT / "examples"
         for path in sorted(examples_dir.rglob("*.cpp")):

@@ -62,6 +62,23 @@ def build_compile_command(
     return command
 
 
+def resolve_allowed_fallbacks(files: list[Path], allowed: list[str]) -> set[Path]:
+    known = {path.relative_to(ROOT).as_posix(): path for path in files}
+    resolved: set[Path] = set()
+    unknown: list[str] = []
+    for raw in allowed:
+        normalized = Path(raw).as_posix()
+        if normalized in known:
+            resolved.add(known[normalized])
+        else:
+            unknown.append(raw)
+    if unknown:
+        raise ValueError(
+            f"unknown --allow-fallback path(s): {', '.join(sorted(unknown))}"
+        )
+    return resolved
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", default="g++")
@@ -74,6 +91,15 @@ def main() -> int:
         help=(
             f"define -D{REQUIRE_STD_MACRO} so fallback branches fail to compile "
             "instead of silently degrading"
+        ),
+    )
+    parser.add_argument(
+        "--allow-fallback",
+        action="append",
+        default=[],
+        help=(
+            "example path relative to repo root exempt from --require-std "
+            "(repeatable, e.g. --allow-fallback examples/cpp23/from_range.cpp)"
         ),
     )
     parser.add_argument(
@@ -90,6 +116,12 @@ def main() -> int:
         print("no examples found")
         return 0
 
+    try:
+        allowed_fallbacks = resolve_allowed_fallbacks(files, args.allow_fallback)
+    except ValueError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+
     failures: list[str] = []
     with tempfile.TemporaryDirectory(prefix="atlas-examples-") as tmp:
         for path in files:
@@ -101,7 +133,7 @@ def main() -> int:
                 standard,
                 path,
                 binary,
-                require_std=args.require_std,
+                require_std=args.require_std and path not in allowed_fallbacks,
             )
             result = subprocess.run(command, text=True, capture_output=True)
             label = f"{path.relative_to(ROOT)} [{standard}]"
