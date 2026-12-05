@@ -1,0 +1,11 @@
+id: lib-stdexec-atomic-ref
+library: NVIDIA/stdexec
+feature: cpp20.atomic-ref
+pattern: 用 std::atomic_ref 对 io_uring 提交环中固定 ABI 布局的普通整型 head/tail 执行原子读写
+benefit: 不改变内核共享内存结构体布局即可施加标准内存序语义，避免手写平台内建原子原语
+cost: 底层对象须满足 required_alignment 且在 atomic_ref 生命周期内禁止混用非原子访问
+evidence:
+  - ev-stdexec-atomic-ref-guard-001
+  - ev-stdexec-atomic-ref-submission-ring-002
+  - ev-stdexec-atomic-ref-load-store-003
+example: examples/cpp20/atomic_ref.cpp

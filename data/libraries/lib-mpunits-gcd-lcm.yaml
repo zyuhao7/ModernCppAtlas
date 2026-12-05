@@ -1,0 +1,11 @@
+id: lib-mpunits-gcd-lcm
+library: mpusz/mp-units
+feature: cpp17.gcd-lcm
+pattern: 在编译期比例化简、防溢出先约分后相乘以及模逆元互质检查中调用 std::gcd
+benefit: 标准库自带 constexpr 最大公约数实现，替代手写欧几里得循环并降低比例运算溢出风险
+cost: 仅接受整数类型且不支持 bool；极值负整数取绝对值可能超出有符号范围导致未定义行为
+evidence:
+  - ev-mpunits-gcd-reduce-001
+  - ev-mpunits-gcd-cancel-002
+  - ev-mpunits-gcd-coprime-003
+example: examples/cpp17/gcd_lcm.cpp

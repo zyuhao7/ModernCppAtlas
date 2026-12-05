@@ -552,10 +552,10 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 
 ### 17.1 补齐结构化库联动卡片（P0）
 
-- **现状**：`data/libraries/` 仅有 3 张卡片（`glaze`、`stdexec`、`vroom`），距 v1.0 目标（20 张）差距较大；正文“库联动”章节尚未沉淀为可反查的结构化索引。
+- **现状**：`data/libraries/` 已扩充至 25 张卡片（覆盖 12 个开源库、C++11–C++23），达到 v1.0 目标（≥20 张），并在站点库索引页按开源库分组展示。
 - **行动项**：
-  - [ ] 优先从现有高密度语料库（`abseil/abseil-cpp`、`fmtlib/fmt`、`rui314/mold`、`drogonframework/drogon`、`gabime/spdlog`、`nlohmann/json`）提炼 17+ 张库卡片，覆盖高频特性组合并达到 v1.0 目标（≥20 张）。
-  - [ ] 核对 `tools/build_site.py` 的库索引页展示，确保读者可按开源库反查相关现代 C++ 特性与证据。
+  - [x] 优先从现有高密度语料库（`abseil/abseil-cpp`、`fmtlib/fmt`、`rui314/mold`、`drogonframework/drogon`、`gabime/spdlog`、`nlohmann/json`）提炼 17+ 张库卡片，覆盖高频特性组合并达到 v1.0 目标（≥20 张）。
+  - [x] 核对 `tools/build_site.py` 的库索引页展示，确保读者可按开源库反查相关现代 C++ 特性与证据。
 
 ### 17.2 加固示例回退分支的 CI 校验（P1）
 

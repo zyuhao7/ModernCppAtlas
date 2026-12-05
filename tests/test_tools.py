@@ -504,11 +504,65 @@ class LibraryCardTests(unittest.TestCase):
                 "main",
             )
             text = (Path(tmp) / "libraries" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("## owner/repo", text)
+        self.assertIn("### std::span", text)
         self.assertIn("../features/cpp20.span.md", text)
         self.assertIn("../evidence/ev-x.md", text)
         self.assertIn(
             "https://example.test/repo/blob/main/examples/cpp20/span.cpp", text
         )
+
+    def test_groups_cards_by_library_in_sorted_order(self) -> None:
+        build_site = load_tool("build_site")
+        with tempfile.TemporaryDirectory() as tmp:
+            build_site.OUT_DIR = Path(tmp)
+            build_site.build_libraries_page(
+                {
+                    "cpp20.span": {"title": "std::span"},
+                    "cpp17.variant": {"title": "std::variant"},
+                    "cpp17.ctad": {"title": "CTAD"},
+                },
+                [
+                    {
+                        "id": "lib-mold-span",
+                        "library": "rui314/mold",
+                        "feature": "cpp20.span",
+                        "pattern": "p1",
+                        "benefit": "b1",
+                        "cost": "c1",
+                        "evidence": ["ev-1"],
+                        "example": None,
+                    },
+                    {
+                        "id": "lib-abseil-ctad",
+                        "library": "abseil/abseil-cpp",
+                        "feature": "cpp17.ctad",
+                        "pattern": "p2",
+                        "benefit": "b2",
+                        "cost": "c2",
+                        "evidence": ["ev-2"],
+                        "example": None,
+                    },
+                    {
+                        "id": "lib-mold-variant",
+                        "library": "rui314/mold",
+                        "feature": "cpp17.variant",
+                        "pattern": "p3",
+                        "benefit": "b3",
+                        "cost": "c3",
+                        "evidence": ["ev-3"],
+                        "example": None,
+                    },
+                ],
+                "https://example.test/repo",
+                "main",
+            )
+            text = (Path(tmp) / "libraries" / "index.md").read_text(encoding="utf-8")
+        self.assertEqual(text.count("## rui314/mold"), 1)
+        self.assertLess(
+            text.index("## abseil/abseil-cpp"), text.index("## rui314/mold")
+        )
+        self.assertLess(text.index("### std::variant"), text.index("### std::span"))
 
     def test_skips_page_without_cards(self) -> None:
         build_site = load_tool("build_site")

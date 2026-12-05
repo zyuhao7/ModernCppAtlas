@@ -1,0 +1,11 @@
+id: lib-fmt-modules
+library: fmtlib/fmt
+feature: cpp20.modules
+pattern: 通过独立模块接口单元 src/fmt.cc 导出命名模块 fmt，将实现与宏隔离在模块边界内
+benefit: 避免头文件重复解析并阻断内部宏泄漏，显著改善大型工程的接口隔离与编译吞吐
+cost: 强依赖 CMake 与各编译器对 BMI 产物的支持，跨工具链构建配置复杂
+evidence:
+  - ev-fmt-modules-export-001
+  - ev-fmt-modules-import-test-002
+  - ev-fmt-modules-macro-isolation-003
+example: null

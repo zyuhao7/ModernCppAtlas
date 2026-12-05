@@ -1,0 +1,10 @@
+id: lib-spdlog-format
+library: gabime/spdlog
+feature: cpp20.format
+pattern: 在公共头文件中将 fmt_lib 抽象绑定到 std::format，并通过特化 std::formatter 支持自定义日志类型
+benefit: 启用标准库后端后可去掉外部 fmt 依赖，同时保持类型安全与编译期格式串检查
+cost: 需检测编译期特性宏以兼容旧工具链，且 std::format 在部分场景下较 libfmt 略慢
+evidence:
+  - ev-spdlog-std-format-custom-type-002
+  - ev-spdlog-std-format-binding-003
+example: examples/cpp20/format.cpp

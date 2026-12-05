@@ -1,0 +1,11 @@
+id: lib-nghttp2-expected-monadic
+library: nghttp2/nghttp2
+feature: cpp23.expected-monadic
+pattern: 用 and_then、transform 与 transform_error 串联配置整数解析、校验与错误日志记录
+benefit: 失败路径自动短路并保持结构化错误类型不变，省去调用点层层嵌套的 if (!r) 样板
+cost: 需要 C++23 标准库支持；长链式 lambda 的返回类型约束失败时编译错误信息较冗长
+evidence:
+  - ev-nghttp2-expected-monadic-and-then-001
+  - ev-nghttp2-expected-monadic-transform-002
+  - ev-nghttp2-expected-monadic-transform-error-003
+example: examples/cpp23/expected_monadic.cpp

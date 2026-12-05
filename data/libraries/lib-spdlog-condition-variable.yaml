@@ -1,0 +1,10 @@
+id: lib-spdlog-condition-variable
+library: gabime/spdlog
+feature: cpp11.condition-variable
+pattern: 在周期刷新线程与有界 MPMC 阻塞队列中用带谓词的 wait/wait_for 协调生产、消费与停机
+benefit: 将超时等待、队列满阻塞与停机唤醒统一到条件谓词中，避免忙等并防御虚假唤醒
+cost: 必须配合 std::unique_lock 使用且通知前需正确维护共享状态，锁粒度不当易拖慢吞吐
+evidence:
+  - ev-spdlog-condvar-periodic-worker-001
+  - ev-spdlog-condvar-queue-not-full-002
+example: examples/cpp11/condition_variable.cpp
