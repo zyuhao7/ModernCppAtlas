@@ -32,7 +32,7 @@ review:
 
 `std::make_unique<T[]>(n)` 和 `std::make_shared<T[]>(n)` 会对每个元素做值初始化。对 `int`、`unsigned char` 这类标量数组，值初始化意味着整块内存先被清零。缓冲区往往紧接着就被 I/O、加密库或协议编码完整覆盖，这次清零是纯开销；缓冲区越大，浪费越明显。
 
-直接写 `new T[n]` 可以跳过清零，但调用方要自己配对 `delete[]`，异常路径和提前返回都容易漏掉。C++11 的 `make_unique` 解决了所有权问题，却没有提供“只分配、不初始化”的版本。
+直接写 `new T[n]` 可以跳过清零，但调用方要自己配对 `delete[]`，异常路径和提前返回都容易漏掉。C++14 的 `make_unique` 解决了所有权问题，却没有提供“只分配、不初始化”的版本。
 
 P1020R1 在 C++20 补上 `std::make_unique_for_overwrite`、`std::make_shared_for_overwrite` 和 `std::allocate_shared_for_overwrite`。它们执行默认初始化：标量保持未指定值，类类型调用默认构造函数。所有权仍由智能指针管理，只是去掉了不必要的清零。
 

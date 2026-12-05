@@ -47,6 +47,7 @@ struct Account {
 };
 
 void transfer(Account &from, Account &to, int amount) {
+  if (&from == &to) return;
   std::scoped_lock lock(from.mu, to.mu);
   if (from.balance < amount) return;
   from.balance -= amount;

@@ -86,9 +86,9 @@ close 6
 
 删除器是 `unique_ptr` 的第二个模板参数。声明 `std::unique_ptr<FILE, decltype(&fclose)>` 时删除器是函数指针，对象大小从 8 字节涨到 16 字节；无捕获的 lambda 或空结构体删除器能享受空基类优化，恢复零开销。删除器参与类型，因此 `unique_ptr<T, D1>` 与 `unique_ptr<T, D2>` 不能互相赋值。
 
-所有权可以沿继承层次向上转换：`std::unique_ptr<Derived>` 能隐式移动构造 `std::unique_ptr<Base>`，前提是 `Base` 的析构函数为虚函数；反向转换不提供。`release()` 交出裸指针并清空自身，`reset()` 先释放旧对象再接管新指针，`get()` 只观察不移交。
+所有权可以沿继承层次向上转换：`std::unique_ptr<Derived>` 能隐式移动构造 `std::unique_ptr<Base>`；但通过 `unique_ptr<Base>` 销毁派生对象时，必须确保 `Base` 的析构函数为虚函数（否则属于未定义行为）。反向转换不提供。`release()` 交出裸指针并清空自身，`reset()` 先释放旧对象再接管新指针，`get()` 只观察不移交。
 
-工厂函数按值返回 `unique_ptr` 依赖移动语义，编译器会省略多余的移动。C++14 的 `std::make_unique` 把分配封装成一次调用，避免 `new T(f(), g())` 中参数求值顺序导致的泄漏；C++11 代码可以自己封装等价函数。
+工厂函数按值返回 `unique_ptr` 依赖移动语义，编译器会省略多余的移动。C++14 的 `std::make_unique` 把分配封装成一次调用，避免 C++17 前在 `f(std::unique_ptr<T>(new T), g())` 这类表达式中因实参求值顺序导致的泄漏；C++11 代码可以自己封装等价函数。
 
 Pimpl 惯用法把实现细节放进 `std::unique_ptr<Impl>` 成员，头文件不再依赖实现类型的完整定义。代价是析构函数必须定义在实现文件里，否则编译器在实例化默认析构时看不到完整类型。
 
@@ -112,7 +112,7 @@ Pimpl 惯用法把实现细节放进 `std::unique_ptr<Impl>` 成员，头文件�
 
 **数组要用 `unique_ptr<T[]>`。** 普通 `unique_ptr<T>` 对数组调用 `delete` 而不是 `delete[]`；C++11 提供数组特化，但更推荐 `std::vector` 或 `std::array`。
 
-**`std::make_unique` 是 C++14。** C++11 代码里只能写 `std::unique_ptr<T>(new T(...))`；自己封装时要注意异常安全，避免 `new T(f(), g())` 中参数求值顺序带来的泄漏。
+**`std::make_unique` 是 C++14。** C++11 代码里只能写 `std::unique_ptr<T>(new T(...))`；自己封装时要注意异常安全，避免 `f(std::unique_ptr<T>(new T), g())` 中参数求值顺序带来的泄漏。
 
 **不要用 `get()` 接管生命周期。** `release()` 交出裸指针后必须由调用方负责释放；混用 `get()` 与手工 `delete` 会产生悬空指针和二次释放。
 

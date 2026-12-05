@@ -101,7 +101,7 @@ zero by literal = null
 
 **`0` 仍是空指针常量。** 为了兼容旧代码，`int* p = 0;` 合法；但这不意味着应该继续使用。重载场景下 `0` 会优先匹配 `int`。
 
-**`nullptr` 不能转整数。** `reinterpret_cast<int>(nullptr)` 不合法；需要句柄数值时用 `reinterpret_cast<std::uintptr_t>(ptr)`，并明确处理空值。
+**`nullptr` 不能隐式或通过 `static_cast` 转整数。** `int n = nullptr` 与 `static_cast<int>(nullptr)` 均不合法（按标准仅 `reinterpret_cast` 到足以容纳指针的整数类型如 `std::uintptr_t` 合法，结果等价于 `(void*)0`）；需要句柄数值时明确处理空值。
 
 **模板推导得到 `std::nullptr_t`。** `template <class T> void f(T); f(nullptr);` 中 `T` 是 `std::nullptr_t`，不是 `int*`；需要指针语义时显式写 `static_cast<int*>(nullptr)` 或调整重载。
 

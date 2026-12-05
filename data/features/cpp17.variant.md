@@ -93,13 +93,13 @@ template <class... Fs> Overloaded(Fs...) -> Overloaded<Fs...>;
 
 **三种取值方式各有用途。** `std::get<T>(v)` 与 `std::get<I>(v)` 在类型不匹配时抛 `std::bad_variant_access`；`std::get_if<T>(&v)` 返回指针，不匹配时返回 `nullptr`，且不会抛异常。热路径、可预期失败用 `get_if` 或 `visit`；已经用 `holds_alternative` 确认过再用 `get`。
 
-**转换构造的选择顺序可能反直觉。** `std::variant<std::string, bool> v = "hello";` 会选择 `bool`，因为 `const char *` 到 `bool` 是标准转换，而到 `std::string` 需要用户定义转换。想明确指定备选类型，用 `std::in_place_type<std::string>` 或先构造 `std::string`。
+**转换构造的选择顺序与 P0608R3。** 在早期 C++17 草案中，`std::variant<std::string, bool> v = "hello";` 会因为 `const char*` 到 `bool` 是标准转换而意外选到 `bool`；P0608R3（已作为缺陷报告追溯至 C++17）收紧了窄化与指针到 `bool` 的转换规则，现代编译器上该语句会选择 `std::string`。但遇到算术类型之间或其他仍存在多个可行转换的重载时，用 `std::in_place_type<T>` 或显式构造目标类型依然更安全。
 
 **赋值可能进入 `valueless_by_exception`。** 改变活动成员的赋值需要销毁旧值再构造新值；如果新值的构造抛出异常，`variant` 可能没有活动成员。此时 `index()` 返回 `variant_npos`，访问任何成员都抛 `std::bad_variant_access`。要保留强异常保证，先构造临时 `variant` 再移动赋值，或选用不抛异常的备选类型。
 
 **默认构造要求第一个备选可默认构造。** `std::variant<int, std::string>` 可以默认构造为 `int{0}`；若第一个备选不可默认构造，需要显式初始化。想表达“空状态”时，把 `std::monostate` 放在首位，它不占额外语义。
 
-**单个值不能重复备选类型。** `std::variant<int, int>` 非法；需要区分两个同类型值时，用 `struct` 包一层，或改用带标签的结构体。
+**重复备选类型只能按索引访问。** `std::variant<int, int>` 在标准层面是合法的，但不能用按类型的 `std::get<int>` 或转换构造，必须用 `std::in_place_index<I>`、`std::get<I>` 按下标区分；业务代码里通常更推荐用不同 `struct` 包装出语义清晰的类型。
 
 **存储是内联的。** `variant` 的大小约为最大备选类型加一个索引，不会为备选值单独分配堆内存。备选类型必须是完整类型、对象类型，不能是引用、数组或 `void`；递归结构常借助 `std::vector` 间接持有自身。
 

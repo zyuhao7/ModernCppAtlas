@@ -121,7 +121,7 @@ int main() {
 
 **惰性与急切。** `initial_suspend()` 返回 `suspend_always` 时，协程创建后停在起点，由调用方决定何时 `resume()`；返回 `suspend_never` 时立即执行到第一个暂停点。库作者必须明确选择，调用方不能假设。
 
-**异常必须显式处理。** 函数体抛出的异常进入 promise 的 `unhandled_exception()`。通常在这里保存 `std::exception_ptr`，等 `await_resume()` 或任务驱动方取结果时重新抛出。若异常从 `unhandled_exception()` 逃出，程序终止。
+**异常必须显式处理。** 函数体抛出的异常进入 promise 的 `unhandled_exception()`。通常在这里保存 `std::exception_ptr`，等 `await_resume()` 或任务驱动方取结果时重新抛出。若异常从 `unhandled_exception()` 逃出，会向当前恢复该协程的调用方（首次调用者或 `resume()` 调用者）传播，未捕获或在 `noexcept` 上下文中才会终止程序。
 
 **帧分配不是零成本。** 协程帧通常从堆分配；编译器可以做分配消除（HALO），但标准不保证。高频短协程应测量分配开销，或复用自定义分配器。
 
@@ -145,7 +145,7 @@ int main() {
 - **临时对象的生命周期只到完整表达式结束。** `co_await make_awaiter()` 的临时对象在恢复后可能已经销毁；awaiter 不能在 `await_resume` 之外继续引用它。
 - **协程帧必须恰好销毁一次。** 在协程仍可能被恢复时 `destroy()` 是未定义行为；`final_suspend` 返回 `suspend_always` 后由所有者销毁，返回 `suspend_never` 则自动销毁，二者不能混用。
 - **惰性任务不驱动就不执行。** 创建一个 `Task` 后直接丢弃，函数体从未运行，帧随即销毁；调用方必须 `resume()` 或通过 `co_await` 接入驱动链。
-- **异常不会自动到达调用方。** 忘记在 `unhandled_exception()` 保存异常，或在驱动方不检查，异常会被静默吞掉；让异常逃出 `unhandled_exception()` 则直接 `std::terminate`。
+- **异常不会自动到达调用方。** 忘记在 `unhandled_exception()` 保存异常，或在驱动方不检查，异常会被静默吞掉；若让异常直接逃出 `unhandled_exception()`，则会绕过 promise 向 `resume()` 调用方传播，在 `noexcept` 调度器或未捕获处触发 `std::terminate`。
 - **协程不是线程。** `co_await` 不保证让出 CPU 给其他线程，也不保证并行；它只挂起当前协程。CPU 密集任务仍需线程池或并行算法。
 - **不要在锁内暂停。** 持有 `std::mutex` 时 `co_await` 可能长期占用锁；协程恢复线程也未必是加锁线程。把等待移到锁外，或改用异步感知的同步原语。
 - **`await_suspend` 返回协程句柄时不要递归恢复自己。** 对称转移要求返回的句柄尚未完成；恢复一个已完成的句柄是未定义行为。

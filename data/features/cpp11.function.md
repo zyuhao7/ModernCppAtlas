@@ -135,4 +135,4 @@ int main() {
 | 虚函数接口      | 是         | 虚表间接调用        | 高，需为每个回调写子类 | 类型层次僵硬，复制语义要自己管 |
 | 模板参数        | 是         | 可内联，通常最优    | 高，类型扩散到调用方   | 代码膨胀，无法放在统一容器里   |
 
-跨标准演进：C++11 通过 N1402 引入 `std::function`，同时 `std::bind` 与 lambda 一并到位；C++17 起 `std::function` 可以从函数指针构造并支持 `constexpr` 的一部分用法；C++23 增加 `std::move_only_function`，用于承载不可复制的可调用对象。
+跨标准演进：C++11 通过 N1402 引入 `std::function`（原生支持函数指针、函数对象与 lambda），同时 `std::bind` 与 lambda 一并到位；C++17 移除了长期易踩坑的带分配器构造函数（P0302R1）；C++23 增加 `std::move_only_function`，用于承载不可复制的可调用对象（`std::function` 至今仍不支持 `constexpr`）。

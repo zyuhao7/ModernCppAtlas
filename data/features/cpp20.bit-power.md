@@ -36,7 +36,7 @@ C++20 的 `<bit>` 头文件统一了这组“2 的幂运算”：`std::has_singl
 
 ## 基础用法
 
-这四个函数按值接收无符号整数。`has_single_bit` 返回 `bool`，其余三个返回与输入相同的无符号类型（`bit_width` 的返回值语义上更适合按 `int` 理解）。
+这四个函数按值接收无符号整数。`has_single_bit` 返回 `bool`，`bit_ceil` 与 `bit_floor` 返回与输入相同的无符号类型，`bit_width` 返回 `int`。
 
 <!-- compile -->
 
@@ -69,7 +69,7 @@ int main() {
 
 **用 `bit_ceil` 选定掩码取模的容量。** 无锁队列、环形缓冲区和开放寻址哈希表常要求容量为 2 的幂，从而用 `index & (capacity - 1)` 代替取模。把请求的容量交给 `std::bit_ceil`，得到满足约束的最小值，比手写移位循环更清楚也更不容易越界。
 
-**`has_single_bit` 天然排除零。** 判断标志位枚举时，`v != 0 && std::has_single_bit(v)` 一次覆盖“非零且恰好一个位”。`std::has_single_bit(0)` 返回 `false`，因此可以省掉一个显式的零值分支；不要用 `popcount(v) == 1` 再补判零。
+**`has_single_bit` 天然排除零。** `std::has_single_bit(0)` 返回 `false`，直接表达“非零且恰好一个置位位”，比手写 `v != 0 && (v & (v - 1)) == 0` 更直观，不会因漏判 0 而误把 0 当成 2 的幂。
 
 **`bit_width` 估算位数上界。** 计算十进制或二进制输出缓冲、推导分桶数量时，`bit_width(n)` 直接给出所需位数，比 `digits - countl_zero(n)` 更直观。注意 `bit_width(0)` 返回 0，不是 1。
 

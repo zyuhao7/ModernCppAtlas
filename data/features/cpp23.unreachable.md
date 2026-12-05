@@ -85,11 +85,11 @@ int main() { return code(State::idle); }
 
 | 项目              | 位置                                                                                                                                                                                                        | 用法                                                            | 为什么典型                                         |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
-| Hyprland          | [`src/desktop/view/types/GeometricMovableAnimated.cpp#L8-L15`](https://github.com/hyprwm/Hyprland/blob/0aa6745f705f2c4b0a5004eb019ef76e5bbdb426/src/desktop/view/types/GeometricMovableAnimated.cpp#L8-L15) | 枚举全覆盖的 `switch` 之后调用 `std::unreachable()` 收尾        | 几何动画取值分发，避免伪警告并让编译器优化尾部路径 |
-| simdutf           | [`include/simdutf/implementation.h#L7759-L7771`](https://github.com/simdutf/simdutf/blob/59589cd3df6823cbfdbd253cde3377e7c3e1fe9b/include/simdutf/implementation.h#L7759-L7771)                             | `consteval` 解码失败时用宏选择 `std::unreachable`，否则 `throw` | 编译期字面量解码，非法输入是硬错误，兼容旧标准库   |
+| hyprwm/Hyprland   | [`src/desktop/view/types/GeometricMovableAnimated.cpp#L8-L15`](https://github.com/hyprwm/Hyprland/blob/0aa6745f705f2c4b0a5004eb019ef76e5bbdb426/src/desktop/view/types/GeometricMovableAnimated.cpp#L8-L15) | 枚举全覆盖的 `switch` 之后调用 `std::unreachable()` 收尾        | 几何动画取值分发，避免伪警告并让编译器优化尾部路径 |
+| simdutf/simdutf   | [`include/simdutf/implementation.h#L7759-L7771`](https://github.com/simdutf/simdutf/blob/59589cd3df6823cbfdbd253cde3377e7c3e1fe9b/include/simdutf/implementation.h#L7759-L7771)                             | `consteval` 解码失败时用宏选择 `std::unreachable`，否则 `throw` | 编译期字面量解码，非法输入是硬错误，兼容旧标准库   |
 | abseil/abseil-cpp | [`absl/base/optimization.h#L212-L221`](https://github.com/abseil/abseil-cpp/blob/2065f4ded0558c6f89fee67c8e5228feb4eb960e/absl/base/optimization.h#L212-L221)                                               | 特性宏 + 编译器内建组成不可达宏的降级链                         | 底层基础设施，需要覆盖 GCC、Clang、MSVC 与旧标准库 |
 
-三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。两处来自生产路径，覆盖枚举分发、编译期解码与底层宏三种用法。
+三条证据均为 `manual` 级：作者复核，尚未引入第二名审核者。三处均来自生产路径，覆盖枚举分发、编译期解码与底层宏三种用法。
 
 ## 陷阱与边界
 
@@ -114,12 +114,12 @@ int main() { return code(State::idle); }
 
 ## 横向对比
 
-| 方案                    | 运行时行为     | 可移植性 | 编译期可用 | 主要限制                           |
-| ----------------------- | -------------- | -------- | ---------- | ---------------------------------- |
-| `std::unreachable`      | 未定义行为     | 高       | 是         | C++23 起；不检查条件               |
-| `__builtin_unreachable` | 未定义行为     | 低       | 是         | GCC/Clang 扩展                     |
-| `__assume(false)`       | 未定义行为     | 低       | 是         | MSVC 扩展                          |
-| `assert(false)`         | 调试构建中止   | 高       | 否         | `NDEBUG` 下被移除，发布构建无检查  |
-| `abort()` / `throw`     | 立即终止或抛出 | 高       | 否         | 引入运行时行为，不能用于纯常量求值 |
+| 方案                    | 运行时行为     | 可移植性 | 编译期可用   | 主要限制                                                               |
+| ----------------------- | -------------- | -------- | ------------ | ---------------------------------------------------------------------- |
+| `std::unreachable`      | 未定义行为     | 高       | 是           | C++23 起；不检查条件                                                   |
+| `__builtin_unreachable` | 未定义行为     | 低       | 是           | GCC/Clang 扩展                                                         |
+| `__assume(false)`       | 未定义行为     | 低       | 是           | MSVC 扩展                                                              |
+| `assert(false)`         | 调试构建中止   | 高       | 否           | `NDEBUG` 下被移除，发布构建无检查                                      |
+| `abort()` / `throw`     | 立即终止或抛出 | 高       | 仅未执行分支 | `throw` 在常量求值未执行分支合法，求值到即报编译错；引入运行时分支开销 |
 
 `std::unreachable` 由 P0627R6 进入 C++23，为“此路不通”提供了一个标准、可移植且不引入运行时开销的表达。它的代价同样明确：一旦前提被破坏，行为就是未定义。它适合放在已经证明穷尽的分支之后，而不是用来掩盖遗漏的返回路径。

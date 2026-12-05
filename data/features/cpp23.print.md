@@ -49,7 +49,7 @@ review:
 
 int main() {
 #if defined(__cpp_lib_print)
-  std::println("hello, {}", "world");
+  std::println("hello, {}!", "world");
   std::println("{} + {} = {}", 2, 3, 2 + 3);
 #else
   std::cout << "hello, world!\n";
@@ -109,7 +109,7 @@ hello, world!
 - **格式串必须是编译期常量。** 字符串字面量会做编译期检查；把格式串放进变量后，普通 `std::print` 重载无法直接接受，需要显式使用运行期格式化接口。不要把用户输入当作格式串。
 - **花括号要转义。** 输出字面量 `{` 或 `}` 时写成 `{{` 和 `}}`，否则会被当成占位符。
 - **`print` 不追加换行。** 需要换行时用 `println`，或在格式串末尾显式写 `\n`；不要把 `println` 当成自动 flush。
-- **不要和 `std::cout` 混用。** 两套输出通道的缓冲不同，混用时顺序可能不符合预期；同一段输出路径统一用一种方式。
+- **关闭同步后不要和 `std::cout` 混用。** 默认 `std::ios::sync_with_stdio(true)` 时 `stdout` 与 `std::cout` 同步，但如果为了性能调用了 `sync_with_stdio(false)`，两套通道缓冲独立，混用会导致输出乱序；同一段输出路径最好统一用一种方式。
 - **`FILE*` 重载不接管句柄生命周期。** 传入的 `FILE*` 必须保持有效；写失败的处理方式由调用方决定，不要假设 `println` 会重试。
 - **自定义类型需要 `std::formatter`。** `std::print` 复用 `std::format` 的格式化规则；没有特化 `std::formatter` 的类型不能直接输出。
 - **编译器支持晚于语言标准。** GCC 13 和旧版 libstdc++ 没有 `<print>`；GCC 14、Clang 18（libc++/libstdc++ 满足要求时）、MSVC 19.37 起可用。

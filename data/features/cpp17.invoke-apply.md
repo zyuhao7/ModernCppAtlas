@@ -109,7 +109,7 @@ std::cout << std::invoke(getter, counter) << ' '
 
 **异常会原样传播。** `invoke` 和 `apply` 不捕获异常，也不改变调用约定；回调边界需要自己处理错误与清理。
 
-**C++20 起可用于常量求值。** `std::invoke` 与 `std::apply` 在 C++20 成为 `constexpr`，可以在编译期展开 tuple；C++17 代码不能依赖这一点。
+**`constexpr` 支持分阶段。** `std::apply` 在 C++17 引入时即已支持 `constexpr`；`std::invoke` 到 C++20（P1065R2）才成为 `constexpr`。C++17 常量求值路径不能直接依赖 `std::invoke`。
 
 ## 库联动
 

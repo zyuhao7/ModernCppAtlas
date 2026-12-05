@@ -106,7 +106,7 @@ int main() {
 
 **未定义行为会变成编译错误。** 如果常量求值路径出现有符号整数溢出、越界访问或读取未初始化变量，编译器必须诊断，而不是悄悄生成代码。把 `constexpr` 函数用于 `static_assert` 时，这类错误会在编译期暴露。
 
-**特性测试宏。** 放宽后的 `constexpr` 对应 `__cpp_constexpr >= 201304L`；`if constexpr` 是 C++17 的 `201603L`，`consteval` 与 `constinit` 是 C++20 的 `201907L`。只检查 `__cplusplus` 会漏掉旧标准库或编译器的部分实现。
+**特性测试宏。** 放宽后的 `constexpr` 对应 `__cpp_constexpr >= 201304L`；同一宏的 `201603L` 对应 C++17 的 constexpr lambda，`201907L` 对应 C++20 的 constexpr 动态分配/虚函数/`try`；`if constexpr`、`consteval`、`constinit` 则各有独立宏（`__cpp_if_constexpr`、`__cpp_consteval`、`__cpp_constinit`）。只检查 `__cplusplus` 会漏掉旧编译器的部分实现。
 
 ## 真实项目证据
 

@@ -73,7 +73,7 @@ int main() {
 
 **`std::byte` 可以检查对象表示。** 与 `char`、`unsigned char` 一样，`std::byte` 可以别名访问任意对象的字节表示（C++17 起）。把对象地址转成 `std::byte*` 后逐字节读取是合法的，但反向写入只对可平凡复制类型安全，且要遵守生命周期规则。
 
-**`std::as_bytes` / `std::as_writable_bytes` 是 C++20。** 它们返回 `std::span<std::byte>` / `std::span<const std::byte>`，把任意连续对象视图转成字节视图。C++17 里没有这两个函数；需要自己用 `reinterpret_cast` 构造指针与长度，并自行保证生命周期。
+**`std::as_bytes` / `std::as_writable_bytes` 是 C++20。** 它们分别返回 `std::span<const std::byte>` / `std::span<std::byte>`，把任意连续对象视图转成只读或可写字节视图。C++17 里没有这两个函数；需要自己用 `reinterpret_cast` 构造指针与长度，并自行保证生命周期。
 
 **格式化不是自动的。** `std::byte` 没有 `operator<<`，直接传给 `std::cout` 编译失败。fmt 提供 `formatter<std::byte>`，通过 `format_as` 转成 `unsigned char` 后复用整数格式化，因此 `{:x}` 也能用（证据 1）。
 

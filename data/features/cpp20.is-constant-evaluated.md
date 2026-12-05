@@ -98,7 +98,7 @@ int main() {
 
 **它查询的是“这一次求值”。** 把 `std::is_constant_evaluated()` 直接写进普通语句，结果取决于外层表达式是否在常量求值中；不要把它当成常量布尔值缓存起来再到处使用。
 
-**不要用 `if constexpr`。** `if constexpr` 的条件必须是常量表达式，而运行时那次调用的结果不是。写成 `if (std::is_constant_evaluated())`，让两个分支都保留。
+**不要用 `if constexpr`。** `if constexpr (std::is_constant_evaluated())` 不仅能通过编译，而且因为 `if constexpr` 的条件本身处于常量求值语境，它会**永远求值为 `true`**，导致运行时分支被静默丢弃。必须写成普通 `if (std::is_constant_evaluated())`，让两个分支都保留。
 
 **`constexpr` 初始化器会改变结果。** `constexpr bool b = std::is_constant_evaluated();` 为真，而 `bool b = std::is_constant_evaluated();` 为假。区别来自初始化器是否被常量求值，不是变量类型。
 

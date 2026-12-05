@@ -2,7 +2,7 @@
 id: cpp20.consteval-constinit
 title: consteval 与 constinit
 standard: C++20
-kind: both
+kind: language
 category: [编译期计算, 初始化]
 difficulty: 3
 status: final

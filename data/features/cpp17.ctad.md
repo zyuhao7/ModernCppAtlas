@@ -75,7 +75,7 @@ template <typename T> PtrBox(T *) -> PtrBox<T>;
 PtrBox box{new int{7}};  // 推导为 PtrBox<int>，不是 PtrBox<int*>
 ```
 
-如果没有这条指引，隐式指引会把构造函数参数 `T*` 中的 `T` 推导成 `int*`，得到 `PtrBox<int*>`；显式指引表达的是“指针指向的类型才是参数”，这是库作者才能提供的语义。
+`PtrBox` 是没有用户声明构造函数的聚合类模板，在 C++17 下不会生成隐式推导指引；必须由作者显式写出 `PtrBox(T *) -> PtrBox<T>`，告诉编译器“把指针所指类型推导为 `T`”，才能在 C++17 下省略模板实参。
 
 指引必须对调用点可见：它要和类模板放在同一命名空间，并在使用前声明。只在某个 `.cpp` 里定义的指引不会影响其他翻译单元；标准库的 `std::pair`、`std::vector` 指南由各自头文件统一提供。
 
@@ -90,7 +90,7 @@ PtrBox box{new int{7}};  // 推导为 PtrBox<int>，不是 PtrBox<int*>
 [6] tuple size = 3
 ```
 
-场景 1 的 `std::pair p{1, 2.5}` 推导为 `std::pair<int, double>`，`static_assert` 锁定这一结果。场景 2 的 `std::vector v{1, 2, 3}` 走 `initializer_list` 指引，推导为 `std::vector<int>`。场景 3 的 `Box box{42}` 由显式指引映射为 `Box<int>`。场景 4 说明显式指引的必要性：`PtrBox pbox{&number}` 若没有 `PtrBox(T*) -> PtrBox<T>`，隐式指引会得到 `PtrBox<int*>`，显式指引才表达“指针指向的类型是参数”。场景 5 提醒 `initializer_list` 的陷阱：`std::vector names{"a", "bb"}` 推导为 `std::vector<const char*>`，需要字符串容器时必须显式写 `std::vector<std::string>`。场景 6 的标准 tuple 同样享受 CTAD，元素个数在编译期确定。
+场景 1 的 `std::pair p{1, 2.5}` 推导为 `std::pair<int, double>`，`static_assert` 锁定这一结果。场景 2 的 `std::vector v{1, 2, 3}` 走 `initializer_list` 指引，推导为 `std::vector<int>`。场景 3 的 `Box box{42}` 由显式指引映射为 `Box<int>`。场景 4 说明聚合类在 C++17 下需要显式指引：`PtrBox` 没有构造函数，靠 `PtrBox(T*) -> PtrBox<T>` 才能把 `PtrBox pbox{&number}` 推导为 `PtrBox<int>`。场景 5 提醒 `initializer_list` 的陷阱：`std::vector names{"a", "bb"}` 推导为 `std::vector<const char*>`，需要字符串容器时必须显式写 `std::vector<std::string>`。场景 6 的标准 tuple 同样享受 CTAD，元素个数在编译期确定。
 
 ## 真实项目证据
 

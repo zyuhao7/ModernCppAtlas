@@ -120,7 +120,7 @@ int main() {
 
 **并非所有容器都有 pmr 别名。** `std::pmr` 为常用顺序、关联、无序容器和 `basic_string` 提供别名，其他容器要显式写 `polymorphic_allocator`。`std::pmr::vector<int>` 与 `std::vector<int>` 仍是不同类型，接口边界上要么模板化，要么转换。
 
-**默认资源是进程级的。** `set_default_resource` 改变的是全局状态，多线程同时设置会产生竞争；已经创建的容器不会自动切换资源。
+**默认资源是进程级全局状态。** 标准保证 `get_default_resource` 与 `set_default_resource` 自身是线程安全（无数据竞争）的，但跨模块/多线程动态切换默认资源仍会引入逻辑竞态；且已经创建的容器不会自动切换资源，通常只在程序启动初始化阶段设置一次。
 
 **跨 ABI 边界要谨慎。** 资源通过虚函数调用分配，动态库两侧必须共享同一套 `memory_resource` 布局和分配约定；跨编译器或跨标准库版本传递 pmr 容器通常不安全。
 

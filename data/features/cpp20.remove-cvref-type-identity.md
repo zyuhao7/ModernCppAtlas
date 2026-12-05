@@ -86,7 +86,7 @@ void select(T value, std::type_identity_t<T> same) {
 
 `Holder` 的推导指引保留原始 `T`，成员类型由调用方决定；`value_type` 则明确剥掉引用和顶层 cv，供算法或接口使用。`select(1, 2)` 中 `T` 从第一个参数推导为 `int`，第二个参数的 `type_identity_t<T>` 不参与推导，只做类型匹配；如果实参类型不同，编译失败而不是悄悄推导出另一套类型。
 
-与 `decay_t` 的区别仍在数组和函数：`remove_cvref_t<const int(&)[3]>` 保持 `int[3]`，`decay_t` 会退化成 `int*`。需要保留数组边界时不能图省事。
+与 `decay_t` 的区别仍在数组和函数：`remove_cvref_t<const int(&)[3]>` 保持 `int[3]`，`decay_t` 会退化成 `const int*`。需要保留数组边界时不能图省事。
 
 ## 真实项目证据
 

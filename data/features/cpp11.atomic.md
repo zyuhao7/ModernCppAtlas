@@ -96,7 +96,7 @@ int main() {
 
 **底层通常是一条 CPU 原子指令，而不是一把锁。** x86-64 上 `fetch_add` 常见实现是 `lock xadd`，比较交换是 `lock cmpxchg`；多核之间靠缓存一致性协议（如 MESI）协调缓存行的归属。原子操作比 `std::mutex` 快，是因为简单标量不需要加锁、解锁和可能的上下文切换；但高竞争下缓存行会在核心间来回迁移，CAS 也会反复失败，此时并不比互斥量快。标准并不要求所有 `std::atomic<T>` 都对应单条指令，较大的 `T` 可能退化为内部锁。
 
-`std::atomic_flag` 是保证无锁的最小类型，适合实现自旋锁；普通 `std::atomic<T>` 用 `is_lock_free()` 查询，`is_always_lock_free` 在 C++17 起可编译期判断。注意 `is_lock_free() == false` 只表示实现可能用了内部锁，不代表操作不安全；返回 true 也不保证比值竞争下的互斥量更快。
+`std::atomic_flag` 是保证无锁的最小类型，适合实现自旋锁；普通 `std::atomic<T>` 用 `is_lock_free()` 查询，`is_always_lock_free` 在 C++17 起可编译期判断。注意 `is_lock_free() == false` 只表示实现可能用了内部锁，不代表操作不安全；返回 true 也不保证比高竞争下的互斥量更快。
 
 **`wait` 等待的是值变化。** C++20 的 `wait(old)` 在值不再等于 `old` 时返回，`notify_one` / `notify_all` 本身不修改值，只唤醒等待者去重新检查。因此通知即使发生在 `wait` 之前，只要值已经改变，后续 `wait` 也会立即返回，不会永久阻塞。等待以值表示比较，指针复用造成的 ABA 仍需调用方自行处理。
 
@@ -147,4 +147,4 @@ int main() {
 | 平台原子内建      | 最低       | 需自己组合 | 否   | 不可移植，内存序与类型处理手写     |
 | `std::atomic_ref` | 低         | 需自己组合 | 否   | C++20 起可用，生命周期由调用方保证 |
 
-跨标准演进：C++11 通过 N2427 引入 `std::atomic` 与六种内存序；C++17 增加 `is_always_lock_free` 和 `atomic<T>::is_always_lock_free`；C++20 增加 `atomic_ref`、浮点 `fetch_add` 与 `wait`/`notify`。
+跨标准演进：C++11 通过 N2427 引入 `std::atomic` 与六种内存序；C++17 增加编译期静态常量 `std::atomic<T>::is_always_lock_free`；C++20 增加 `atomic_ref`、浮点 `fetch_add` 与 `wait`/`notify`。
