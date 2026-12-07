@@ -27,6 +27,9 @@ STANDARDS = {
 }
 
 
+REQUIRE_STD_MACRO = "MODERN_CPP_ATLAS_REQUIRE_STD"
+
+
 def standard_for(path: Path) -> str:
     for part in path.relative_to(EXAMPLES).parts:
         if part in STANDARDS:
@@ -38,11 +41,66 @@ def expected_path(path: Path) -> Path:
     return EXPECTED / path.relative_to(EXAMPLES).with_suffix(".out")
 
 
+def build_compile_command(
+    compiler: str,
+    standard: str,
+    source: Path,
+    binary: Path,
+    *,
+    require_std: bool = False,
+) -> list[str]:
+    command = [
+        compiler,
+        f"-std={standard}",
+        "-Wall",
+        "-Wextra",
+        "-pedantic",
+    ]
+    if require_std:
+        command.append(f"-D{REQUIRE_STD_MACRO}")
+    command.extend([str(source), "-o", str(binary)])
+    return command
+
+
+def resolve_allowed_fallbacks(files: list[Path], allowed: list[str]) -> set[Path]:
+    known = {path.relative_to(ROOT).as_posix(): path for path in files}
+    resolved: set[Path] = set()
+    unknown: list[str] = []
+    for raw in allowed:
+        normalized = Path(raw).as_posix()
+        if normalized in known:
+            resolved.add(known[normalized])
+        else:
+            unknown.append(raw)
+    if unknown:
+        raise ValueError(
+            f"unknown --allow-fallback path(s): {', '.join(sorted(unknown))}"
+        )
+    return resolved
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", default="g++")
     parser.add_argument(
         "--run", action="store_true", help="run each binary after linking"
+    )
+    parser.add_argument(
+        "--require-std",
+        action="store_true",
+        help=(
+            f"define -D{REQUIRE_STD_MACRO} so fallback branches fail to compile "
+            "instead of silently degrading"
+        ),
+    )
+    parser.add_argument(
+        "--allow-fallback",
+        action="append",
+        default=[],
+        help=(
+            "example path relative to repo root exempt from --require-std "
+            "(repeatable, e.g. --allow-fallback examples/cpp23/from_range.cpp)"
+        ),
     )
     parser.add_argument(
         "--update-expected",
@@ -58,22 +116,25 @@ def main() -> int:
         print("no examples found")
         return 0
 
+    try:
+        allowed_fallbacks = resolve_allowed_fallbacks(files, args.allow_fallback)
+    except ValueError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+
     failures: list[str] = []
     with tempfile.TemporaryDirectory(prefix="atlas-examples-") as tmp:
         for path in files:
             standard = standard_for(path)
             binary = Path(tmp) / path.relative_to(EXAMPLES).with_suffix("")
             binary.parent.mkdir(parents=True, exist_ok=True)
-            command = [
+            command = build_compile_command(
                 args.compiler,
-                f"-std={standard}",
-                "-Wall",
-                "-Wextra",
-                "-pedantic",
-                str(path),
-                "-o",
-                str(binary),
-            ]
+                standard,
+                path,
+                binary,
+                require_std=args.require_std and path not in allowed_fallbacks,
+            )
             result = subprocess.run(command, text=True, capture_output=True)
             label = f"{path.relative_to(ROOT)} [{standard}]"
             if result.returncode != 0:

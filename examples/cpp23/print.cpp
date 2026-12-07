@@ -13,6 +13,9 @@ void emit(const std::string& text) {
 #if defined(__cpp_lib_print)
   std::println("{}", text);
 #else
+#ifdef MODERN_CPP_ATLAS_REQUIRE_STD
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_print"
+#endif
   std::cout << text << '\n';
 #endif
 }
@@ -31,6 +34,8 @@ struct std::formatter<Point> {
     return std::format_to(ctx.out(), "({}, {})", point.x, point.y);
   }
 };
+#elif defined(MODERN_CPP_ATLAS_REQUIRE_STD)
+#error "MODERN_CPP_ATLAS_REQUIRE_STD requires __cpp_lib_format"
 #endif
 
 int main() {

@@ -122,16 +122,42 @@ def check_file(path: Path, compiler: str, failures: list[str]) -> tuple[int, int
     return len(cpp), compiled
 
 
+def select_feature_files(
+    directory: Path, excludes: list[str]
+) -> tuple[list[Path], list[str]]:
+    all_files = [
+        path for path in sorted(directory.glob("*.md")) if not path.name.startswith("_")
+    ]
+    exclude_set = {item.removesuffix(".md") for item in excludes}
+    known = {path.stem for path in all_files}
+    unknown = sorted(exclude_set - known)
+    if unknown:
+        raise ValueError(f"unknown excluded feature(s): {', '.join(unknown)}")
+    selected = [path for path in all_files if path.stem not in exclude_set]
+    skipped = sorted(exclude_set)
+    return selected, skipped
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", default="g++")
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        help="feature ID to skip (repeatable, e.g. --exclude cpp23.expected)",
+    )
     args = parser.parse_args()
+
+    try:
+        feature_files, skipped = select_feature_files(FEATURE_DIR, args.exclude)
+    except ValueError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
 
     failures: list[str] = []
     total = compiled = 0
-    for path in sorted(FEATURE_DIR.glob("*.md")):
-        if path.name.startswith("_"):
-            continue
+    for path in feature_files:
         counts = check_file(path, args.compiler, failures)
         total += counts[0]
         compiled += counts[1]
@@ -140,7 +166,8 @@ def main() -> int:
         for failure in failures:
             print(f"FAIL {failure}", file=sys.stderr)
         return 1
-    print(f"{total} C++ fences, {compiled} marked fences compiled")
+    suffix = f" ({len(skipped)} feature(s) excluded)" if skipped else ""
+    print(f"{total} C++ fences, {compiled} marked fences compiled{suffix}")
     return 0
 
 
