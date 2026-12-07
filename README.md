@@ -250,6 +250,7 @@ make fmt-check   # 只检查，失败即退出，可直接复现 CI
 
 ## 参与贡献
 
+- **低门槛参与 — 复核已有条目（推荐）**：使用 [证据 / 条目复核模板](.github/ISSUE_TEMPLATE/review_entry.yml) 提交人工复核意见，帮助将 `manual` 条目升级为双审 `verified`。
 - 发现错误或有真实项目用例：提交 Issue。
 - 新增或修订条目：提交 PR，并附固定 commit 的证据。
 - 讨论标准细节：引用提案编号（Pxxxx 或 Nxxxx）或标准章节。

@@ -1,0 +1,64 @@
+name: 证据 / 条目复核（双审 verified）
+description: 复核已有特性条目或固定 commit 证据，帮助将 manual 升级为人类双审 verified
+title: "review(<feature-id>): "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与 **ModernCppAtlas** 的人工双审复核！
+        相比从零撰写新条目，**复核已有高频条目**是门槛最低、收益最高的社区参与方式。
+
+        > 原则说明：`verified` 必须由第二位**真实人类审核者**独立确认，禁止用 AI 挂名替代人工双审。
+        > 复核通过后，维护者会在对应条目或证据中补充你的 GitHub ID，并将级别从 `manual` 升级为 `verified`。
+
+  - type: input
+    id: feature_id
+    attributes:
+      label: 特性 ID
+      description: 填写 `data/features/` 下的特性 ID（不含 `.md`）
+      placeholder: 例如 cpp20.span 或 cpp17.variant
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_ids
+    attributes:
+      label: 复核的证据 ID（可选）
+      description: 若只复核部分证据可逐条填写；留空表示复核该条目的全部已发布证据
+      placeholder: 例如 ev-mold-span-split-001, ev-mold-span-relocations-002
+    validations:
+      required: false
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: 复核结论
+      options:
+        - 通过（可签核升级为 verified）
+        - 发现问题（建议修改后再签核）
+        - 部分复核 / 存在待讨论点
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 轻量化复核清单
+      description: 勾选你本次实际核查过的项目（无需一次覆盖所有细节，但签核 verified 需确认关键事实准确）
+      options:
+        - label: 正文结论、版本要求、边界条件与常见陷阱表述准确，与标准文本或主流编译器行为一致
+        - label: claims 账本主张与关联的固定 commit 证据原文一致，无断章取义或过度引申
+        - label: 基础用法片段与独立示例清晰可复现，无隐藏未定义行为或误导写法
+        - label: 本人为独立人工复核者（非原提交者），同意在 `review.reviewers` / `verified_by` 中记录本人的 GitHub ID
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: 复核意见 / 勘误说明
+      description: 若通过可简述重点核查的内容；若发现问题，请注明具体位置、标准章节/提案号（Pxxxx / Nxxxx）或最小复现代码
+      placeholder: |
+        - 核查范围：...
+        - 发现问题或建议：...
+    validations:
+      required: true
