@@ -581,6 +581,6 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 
 ### 17.5 恢复 A/B/C 分级节奏以推进 C++23/26（P2）
 
-- **现状**：148 个条目中 147 条为 A 级，C++23 仅 12 条、C++26 为 0 条；低频或标准尚在演进的特性若一律按 A 级编写，边际成本过高。
+- **现状**：已恢复 B 级条目节奏，首批新增 3 个 C++23 B 级条目（`cpp23.deducing-this`、`cpp23.import-std`、`cpp23.assume`）与 6 条生产路径固定 commit 证据（总计 151 个特性条目：147 A 级、4 B 级，C++23 增至 15 条）；后续 `std::mdspan`、`std::flat_map`、`std::stacktrace` 与 C++26 特性将随语料扫描命中真实非测试证据后按 B/C 级持续增补。
 - **行动项**：
-  - [ ] 针对 C++23 剩余核心特性（如 `deducing this`、`std::mdspan`、`std::flat_map`、`std::stacktrace` 等）与 C++26 草案特性，按证据密度合理使用 B/C 级条目先建索引与证据，再按需升级为 A 级。
+  - [x] 针对 C++23 剩余核心特性（如 `deducing this`、`std::mdspan`、`std::flat_map`、`std::stacktrace` 等）与 C++26 草案特性，按证据密度合理使用 B/C 级条目先建索引与证据，再按需升级为 A 级。

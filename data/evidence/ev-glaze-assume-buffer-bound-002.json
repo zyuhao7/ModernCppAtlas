@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-assume-buffer-bound-002",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/json/read.hpp",
+  "lines": "1123-1128",
+  "feature": "cpp23.assume",
+  "pattern": "通过 __has_cpp_attribute(assume) 守卫，在字符串赋值前声明 [[assume(n <= sizeof(buffer))]];",
+  "why_typical": "配合标准属性检测宏在 JSON 字符串读取热路径中传达长度上界，辅助编译器做内联与拷贝优化。",
+  "excerpt": "                        const size_t n = size_t(p - buffer.data());\n#if __has_cpp_attribute(assume) >= 202207L\n                        [[assume(n <= sizeof(buffer))]];\n#endif\n                        value.assign(buffer.data(), n);\n                        ++it;",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；glaze JSON 字符串解析缓冲区上界假设。"
+}

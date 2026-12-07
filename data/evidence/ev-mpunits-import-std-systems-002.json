@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-import-std-systems-002",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/systems/mp-units-systems.cpp",
+  "lines": "23-35",
+  "feature": "cpp23.import-std",
+  "pattern": "在单位制模块 mp_units.systems 中组合 export import mp_units.core; 与 import std;",
+  "why_typical": "展示多层命名模块如何在导出子模块的同时按需引入标准库模块 std。",
+  "excerpt": "module;\n\n#include <mp-units/bits/core_gmf.h>\n#include <chrono>\n\nexport module mp_units.systems;\n\nexport import mp_units.core;\n#ifdef MP_UNITS_IMPORT_STD\nimport std;\n#endif\n\n#define MP_UNITS_IN_MODULE_INTERFACE",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；mp-units 单位制模块接口单元。"
+}

@@ -888,3 +888,21 @@ features:
     msvc: "19.35"
     source: https://en.cppreference.com/w/cpp/compiler_support/23
     checked_at: "2026-12-05"
+  cpp23.deducing-this:
+    gcc: "14"
+    clang: "18"
+    msvc: "19.32"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"
+  cpp23.import-std:
+    gcc: "15"
+    clang: "18"
+    msvc: "19.36"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"
+  cpp23.assume:
+    gcc: "13"
+    clang: "19"
+    msvc: "19.37"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"

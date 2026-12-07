@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-import-std-core-001",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/mp-units-core.cpp",
+  "lines": "23-35",
+  "feature": "cpp23.import-std",
+  "pattern": "在模块接口单元 mp_units.core 中按构建宏条件执行 import std;",
+  "why_typical": "生产库将全局模块片段与条件化 import std; 组合，使支持标准库模块的构建可直接导入 std。",
+  "excerpt": "module;\n\n#include <mp-units/bits/core_gmf.h>\n\nexport module mp_units.core;\n\n#ifdef MP_UNITS_IMPORT_STD\nimport std;\n#endif\n\n#define MP_UNITS_IN_MODULE_INTERFACE\n\n#include <mp-units/core.h>",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；mp-units 核心模块接口单元。"
+}

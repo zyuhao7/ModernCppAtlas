@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-deducing-this-quantity-spec-001",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/framework/quantity_spec.h",
+  "lines": "206-219",
+  "feature": "cpp23.deducing-this",
+  "pattern": "在 quantity_spec_interface 中用显式对象参数 (this Self, ...) 取代 CRTP 模板基类",
+  "why_typical": "通过 #if MP_UNITS_API_NO_CRTP 在生产代码中直接用 deducing this 消除 CRTP 的模板参数与 static_cast 样板。",
+  "excerpt": "#if MP_UNITS_API_NO_CRTP\n  template<typename Self, UnitOf<Self{}> U>\n  [[nodiscard]] consteval Reference auto operator[](this Self, U)\n  {\n    return detail::make_reference(Self{}, U{});\n  }\n\n  template<typename Self, typename FwdQ, Quantity Q = std::remove_cvref_t<FwdQ>>\n    requires(mp_units::explicitly_convertible(Q::quantity_spec, Self{}))\n  [[nodiscard]] constexpr Quantity auto operator()(this Self, FwdQ&& q)\n  {\n    return quantity{std::forward<FwdQ>(q).numerical_value_is_an_implementation_detail_,\n                    detail::make_reference(Self{}, Q::unit)};\n  }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；mp-units 用显式对象参数替代 CRTP 派生分发。"
+}
