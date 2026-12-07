@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-assume-jump-table-001",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/util/for_each.hpp",
+  "lines": "322-325",
+  "feature": "cpp23.assume",
+  "pattern": "在编译期跳转表分派前用 [[assume(index < N)]]; 向优化器提供索引上界不变式",
+  "why_typical": "在高频分派热路径用 [[assume(...)]] 消除冗余边界判断，并用编译器版本宏保护兼容性。",
+  "excerpt": "#if defined(__clang_major__) && (__clang_major__ >= 19)\n            [[assume(index < N)]];\n#endif\n            jump_table[index](lambda);",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；glaze 编译期索引跳转表优化。"
+}

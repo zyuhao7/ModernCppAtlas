@@ -1,0 +1,21 @@
+{
+  "id": "ev-stdexec-deducing-this-connect-002",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/exec/static_thread_pool.hpp",
+  "lines": "1295-1308",
+  "feature": "cpp23.deducing-this",
+  "pattern": "在 sender 的 connect 成员函数中用 (this Self&& self, Receiver rcvr) 统一转发左值与右值",
+  "why_typical": "单个 connect 模板借助显式对象参数同时处理左值/右值 sender 并保留值类别转发，避免成对重载。",
+  "excerpt": "      template <__decays_to<_bulk_sender> Self, receiver Receiver>\n        requires receiver_of<Receiver, _completions_t<Self, env_of_t<Receiver>>>\n      STDEXEC_EXPLICIT_THIS_BEGIN(auto connect)(this Self&& self, Receiver rcvr)\n        noexcept(__nothrow_constructible_from<_bulk_opstate_t<Receiver>,\n                                              _static_thread_pool&,\n                                              Shape,\n                                              Fun,\n                                              Sender,\n                                              Receiver>) -> _bulk_opstate_t<Receiver>\n      {\n        return _bulk_opstate_t<Receiver>{self.pool_,\n                                         self.shape_,\n                                         self.fun_,\n                                         static_cast<Self&&>(self).sndr_,",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；stdexec 线程池 bulk sender 的 connect 实现。"
+}
