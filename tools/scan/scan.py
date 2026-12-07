@@ -240,6 +240,12 @@ REGEX_QUERIES = {
     "cpp23.start-lifetime-as": r"\bstd::start_lifetime_as\b",
     "cpp23.import-std": r"^\s*import\s+std\s*;",
     "cpp23.deducing-this": r"\(\s*this\s+(?:auto|const\s+auto|[\w:]+)\b",
+    "cpp23.assume": r"\[\[\s*assume\s*\(",
+    "cpp23.size-t-literal": (r"\b(?:0[xX][0-9a-fA-F']+|\d[\d']*)[uU][zZ]\b"),
+    "cpp23.auto-decay-copy": (
+        r"\bauto\s*\(\s*[A-Za-z_][\w.:>*&]*\s*\)|\bauto\s*\{\s*[\w.:]+\s*\}"
+    ),
+    "cpp23.ranges-starts-ends-with": (r"\bstd::ranges::(?:starts_with|ends_with)\s*\("),
     "cpp26.contracts": r"\bcontract_assert\b",
     "cpp26.inplace-vector": r"\bstd::inplace_vector\b",
     "cpp26.simd": r"\bstd::simd\b",

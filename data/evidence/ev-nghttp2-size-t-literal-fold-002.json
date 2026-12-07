@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-size-t-literal-fold-002",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/allocator.h",
+  "lines": "242-245",
+  "feature": "cpp23.size-t-literal",
+  "pattern": "可变参数长度拼接以 0UZ 作为折叠初值，保证累加结果类型为 size_t",
+  "why_typical": "折叠表达式的初值决定结果类型；std::ranges::size 返回 size_t，用 0UZ 起始可避免从 int 起步的隐式转换。",
+  "excerpt": "template <std::ranges::sized_range... Args>\nstd::string_view concat_string_ref(BlockAllocator &alloc, Args &&...args) {\n  auto len = (0UZ + ... + std::ranges::size(args));\n  auto res = alloc.alloc(len + 1);",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；把多个 string_view 的长度累加后一次性分配。折叠初值 0UZ 明确结果类型。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-auto-decay-copy-005",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/bits/hacks.h",
+  "lines": "81-88",
+  "feature": "cpp23.auto-decay-copy",
+  "pattern": "用 decltype(auto(expr)) 计算去 const 的值类型，不支持时回退到 remove_const_t<decltype(expr)>",
+  "why_typical": "在未求值上下文中 auto(expr) 直接得到衰变后的类型，省去手写 remove_const_t<decltype(...)>；mp-units 用特性宏隔离编译器差异。",
+  "excerpt": "// workarounds for https://cplusplus.github.io/CWG/issues/2387.html\n#define MP_UNITS_INLINE inline\n\n#if __cpp_auto_cast >= 202110L && MP_UNITS_COMP_GCC > 13\n#define MP_UNITS_NONCONST_TYPE(expr) decltype(auto(expr))\n#else\n#define MP_UNITS_NONCONST_TYPE(expr) std::remove_const_t<decltype(expr)>\n#endif",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产头文件；类型计算宏，GCC 14 起的 auto(x) 路径与旧编译器回退并存。"
+}

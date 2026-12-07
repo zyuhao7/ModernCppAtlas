@@ -1,0 +1,21 @@
+{
+  "id": "ev-nghttp2-size-t-literal-loop-001",
+  "repo": "nghttp2/nghttp2",
+  "commit": "85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2",
+  "path": "src/shrpx_log.cc",
+  "lines": "313-321",
+  "feature": "cpp23.size-t-literal",
+  "pattern": "循环上界与数组下标统一使用 0UZ 常量，循环变量直接是 size_t",
+  "why_typical": "std::array<bool, 256> 的下标是 size_t；用 0UZ 初始化循环变量避免 unsigned int 与 size_t 比较时的符号和宽度转换。",
+  "excerpt": "constexpr auto ESCAPE_TBL = [] {\n  std::array<bool, 256> tbl{};\n\n  for (auto i = 0UZ; i < 256; ++i) {\n    tbl[i] = i < 0x20 || i == '\"' || i == '\\\\' || i >= 0x7F;\n  }\n\n  return tbl;\n}();",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；编译期转义表初始化。UZ 后缀让常量与 size_t 下标同类型。"
+}
