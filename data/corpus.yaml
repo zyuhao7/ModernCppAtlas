@@ -149,3 +149,39 @@
   paths:
     - src
   notes: C++23 模块与 import std 的生产用法；契约相关 C++26 代码尚未进入 v2.5.0 发布标签。
+- repo: kokkos/mdspan
+  url: https://github.com/kokkos/mdspan.git
+  commit: 9ceface91483775a6c74d06ebf717bbb2768452f
+  tag: mdspan-0.6.0
+  license: Apache-2.0
+  paths:
+    - include
+    - tests
+  notes: P2 语料扩展（科学计算）；C++23 std::mdspan 参考实现，Apache-2.0 with LLVM Exceptions。
+- repo: simdjson/simdjson
+  url: https://github.com/simdjson/simdjson.git
+  commit: e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b
+  tag: v5.4.1
+  license: Apache-2.0
+  paths:
+    - include
+    - src
+  notes: P2 语料扩展（高性能解析/基础设施）；覆盖 C++17–C++23 字符串视图、concepts、位运算与反射探索。
+- repo: chriskohlhoff/asio
+  url: https://github.com/chriskohlhoff/asio.git
+  commit: 190a8d8daf1cc62909b4e0c72ff491ba264ca98e
+  tag: asio-1-39-0
+  license: BSL-1.0
+  paths:
+    - include
+    - src
+  notes: P2 语料扩展（网络协议栈与异步并发）；Boost Software License 1.0，覆盖协程、concepts 与执行器。
+- repo: google/benchmark
+  url: https://github.com/google/benchmark.git
+  commit: a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c
+  tag: v1.10.0
+  license: Apache-2.0
+  paths:
+    - include
+    - src
+  notes: P2 语料扩展（性能基准基础设施）；覆盖现代 C++ 计时、线程同步与编译期工具。

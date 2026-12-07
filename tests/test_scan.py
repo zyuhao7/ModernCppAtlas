@@ -227,3 +227,33 @@ class CorpusScanTests(unittest.TestCase):
         self.assertEqual(failed["corpus"], [])
         self.assertEqual(failed["candidates"], [])
         self.assertEqual(set(failed["failed_fetches"]), {bad["repo"], good["repo"]})
+
+    def test_expanded_cpp20_and_cpp23_rules_match(self) -> None:
+        source = (
+            "auto bits = std::popcount(mask);\n"
+            "auto arr = std::to_array({1, 2, 3});\n"
+            "if (std::is_constant_evaluated()) {}\n"
+            "auto total = std::ranges::fold_left(vals, 0, std::plus<>());\n"
+            'bool has = text.contains("needle");\n'
+            "auto vec = std::vector<int>(std::from_range, vals);\n"
+            "buf.resize_and_overwrite(n, writer);\n"
+            "auto res = parsed.and_then(check);\n"
+        ).encode("utf-8")
+        found = {
+            c["feature"]
+            for c in scan.scan_file(
+                "fixture/example", self.pin, "MIT", Path("src/a.cpp"), source
+            )
+        }
+        self.assertTrue(
+            {
+                "cpp20.bit-operations",
+                "cpp20.to-array",
+                "cpp20.is-constant-evaluated",
+                "cpp23.ranges-fold",
+                "cpp23.string-contains",
+                "cpp23.from-range",
+                "cpp23.resize-and-overwrite",
+                "cpp23.expected-monadic",
+            }.issubset(found)
+        )

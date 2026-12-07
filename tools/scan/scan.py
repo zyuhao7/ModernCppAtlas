@@ -171,9 +171,35 @@ REGEX_QUERIES = {
     "cpp17.byte": r"\bstd::byte\b",
     "cpp17.pmr": r"\bstd::pmr\b",
     "cpp20.ranges": r"\bstd::(?:ranges|views)::",
+    "cpp20.attributes": r"\[\[(?:likely|unlikely|no_unique_address)\b",
+    "cpp20.bind-front": r"\bstd::bind_front\b",
+    "cpp20.bit-operations": (
+        r"\bstd::(?:popcount|countl_zero|countr_zero|countl_one|countr_one|rotl|rotr)\s*\("
+    ),
+    "cpp20.bit-power": r"\bstd::(?:has_single_bit|bit_ceil|bit_floor|bit_width)\s*\(",
+    "cpp20.char8-t": r"\b(?:char8_t|std::u8string(?:_view)?)\b",
+    "cpp20.chrono-calendar": (
+        r"\bstd::chrono::(?:year_month_day|year_month|month_day|weekday|sys_days)\b"
+    ),
+    "cpp20.construct-at": r"\bstd::construct_at\s*\(",
     "cpp20.designated-initializers": r"\{\s*\.\w+\s*=",
+    "cpp20.endian": r"\bstd::endian::(?:little|big|native)\b",
+    "cpp20.integer-comparison": (
+        r"\bstd::(?:cmp_(?:equal|not_equal|less|greater|less_equal|greater_equal)"
+        r"|in_range)\s*[<(]"
+    ),
+    "cpp20.is-constant-evaluated": r"\bstd::is_constant_evaluated\s*\(\s*\)",
+    "cpp20.lerp": r"\bstd::(?:lerp|midpoint)\s*\(",
+    "cpp20.numbers": r"\bstd::numbers::(?:pi|e|ln2|ln10|sqrt2|inv_pi|phi)(?:_v)?\b",
     "cpp20.requires-expressions": r"\brequires\s*(?:\{|\([^)]*\)\s*\{)",
+    "cpp20.smart-ptr-for-overwrite": (
+        r"\bstd::(?:make_unique_for_overwrite|make_shared_for_overwrite"
+        r"|allocate_shared_for_overwrite)\b"
+    ),
     "cpp20.span": r"\bstd::span\b",
+    "cpp20.to-address": r"\bstd::to_address\s*\(",
+    "cpp20.to-array": r"\bstd::to_array\b",
+    "cpp20.using-enum": r"\busing\s+enum\s+[\w:]+",
     "cpp20.format": r"\bstd::format\b",
     "cpp20.jthread-stop-token": r"\bstd::(?:jthread|stop_token|stop_source)\b",
     "cpp20.source-location": r"\bstd::source_location\b",
@@ -190,8 +216,16 @@ REGEX_QUERIES = {
         rf"\bstd::ssize\b|{ERASE_IF_PATTERN}|{STRING_STARTS_ENDS_WITH_PATTERN}"
     ),
     "cpp23.expected": r"\bstd::expected\b",
+    "cpp23.expected-monadic": r"\.(?:and_then|or_else|transform_error)\s*\(",
+    "cpp23.from-range": r"\bstd::from_range\b",
     "cpp23.print": r"\bstd::print(?:ln)?\s*\(",
+    "cpp23.ranges-contains": r"\bstd::ranges::contains(?:_subrange)?\s*\(",
+    "cpp23.ranges-fold": (
+        r"\bstd::ranges::fold_(?:left|right)(?:_first|_with_iter|_last)?\s*\("
+    ),
     "cpp23.ranges-to": r"\bstd::ranges::to\b",
+    "cpp23.resize-and-overwrite": r"\.resize_and_overwrite\s*\(",
+    "cpp23.string-contains": r"\.contains\s*\(\s*(?:\"[^\"]*\"|'[^']+')",
     "cpp23.to-underlying": r"\bstd::to_underlying\b",
     "cpp23.byteswap": r"\bstd::byteswap\b",
     "cpp23.unreachable": r"\bstd::unreachable\b",
