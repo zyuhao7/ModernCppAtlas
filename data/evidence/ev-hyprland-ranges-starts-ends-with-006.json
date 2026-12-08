@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-ranges-starts-ends-with-006",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/helpers/MiscFunctions.cpp",
+  "lines": "471-479",
+  "feature": "cpp23.ranges-starts-ends-with",
+  "pattern": "对惰性 transform 视图直接用 ranges::starts_with 匹配多个前缀",
+  "why_typical": "字符串先经 std::views::transform 转小写，结果仍是 view；ranges::starts_with 直接接受任意 range，无需物化成 string。",
+  "excerpt": "    // clang-format off\n    auto str_view = str | std::views::transform([](unsigned char ch) -> char {\n        return sc<char>(std::tolower(ch));\n    });\n\n    return [&](auto&&... prefixes) -> bool {\n        return (... || std::ranges::starts_with(str_view, prefixes));\n    }(\"true\"sv, \"yes\"sv, \"on\"sv);\n    // clang-format on",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；布尔字符串解析。当前只找到这一条生产证据，因此条目按 C 级索引发布。"
+}

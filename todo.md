@@ -419,6 +419,7 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 - 第三十五批加入 `cpp20.char8-t`（fmt/nlohmann/mp-units 各 1 条）、`cpp23.string-contains`（Hyprland 3 条）与 `cpp23.ranges-contains`（Hyprland 3 条），均按 A 级编写，带可运行示例。
 - 第三十六批加入 `cpp14.relaxed-constexpr`（fmt/mp-units/glaze 各 1 条）、`cpp17.weak-from-this`（drogon/nano-node/glaze 各 1 条）与 `cpp20.smart-ptr-for-overwrite`（nghttp2 3 条），均按 A 级编写，带可运行示例。
 - 第三十七批加入 `cpp23.expected-monadic`（nghttp2 3 条）、`cpp23.ranges-fold`（Hyprland 3 条）与 `cpp17.has-unique-object-representations`（Hyprland/abseil/glaze 各 1 条），均按 A 级编写，带可运行示例。
+- 第三十八批加入 `cpp23.size-t-literal`（nghttp2 2 条、Hyprland 1 条）与 `cpp23.auto-decay-copy`（stdexec、mp-units 各 1 条），按 B 级编写并补可运行片段；同时以 C 级收录仅单条生产证据的 `cpp23.ranges-starts-ends-with`（Hyprland 1 条）。
 - 退出标准：月度证据刷新跑通一次；20 个最常用特性有完整进阶用法。
 
 ### M4 · C++23/26（新增 150–250 人时）
@@ -574,13 +575,13 @@ PR CI 与月度刷新任务分离：PR CI 只验证已固定 commit 的数据；
 
 ### 17.4 扩展语料多样性与扫描器覆盖（P2）
 
-- **现状**：语料仓库已从 17 个扩充至 21 个（新增科学计算 `kokkos/mdspan`、高性能解析 `simdjson/simdjson`、网络并发 `chriskohlhoff/asio`、基准基础设施 `google/benchmark`）；`tools/scan/scan.py` 已补齐 22 条高频 C++20/23 扫描规则（C++20 覆盖 36/39，已发布 C++23 覆盖 12/12）。
+- **现状**：语料仓库已从 17 个扩充至 21 个（新增科学计算 `kokkos/mdspan`、高性能解析 `simdjson/simdjson`、网络并发 `chriskohlhoff/asio`、基准基础设施 `google/benchmark`）；`tools/scan/scan.py` 已补齐 22 条高频 C++20/23 扫描规则（C++20 覆盖 36/39，已发布 C++23 覆盖 18/18）。
 - **行动项**：
   - [x] 按领域补充许可证合规的语料仓库（如存储/数据库、编译器/基础设施、科学计算、网络协议栈等），降低单一项目集中度。
   - [x] 为高频 C++20/23 特性补齐 `tools/scan/scan.py` 规则，提升月度扫描的增量发现价值。
 
 ### 17.5 恢复 A/B/C 分级节奏以推进 C++23/26（P2）
 
-- **现状**：已恢复 B 级条目节奏，首批新增 3 个 C++23 B 级条目（`cpp23.deducing-this`、`cpp23.import-std`、`cpp23.assume`）与 6 条生产路径固定 commit 证据（总计 151 个特性条目：147 A 级、4 B 级，C++23 增至 15 条）；后续 `std::mdspan`、`std::flat_map`、`std::stacktrace` 与 C++26 特性将随语料扫描命中真实非测试证据后按 B/C 级持续增补。
+- **现状**：已恢复 B/C 级条目节奏，新增 5 个 C++23 B 级条目、1 个 C 级条目与 10 条生产路径固定 commit 证据（总计 154 个特性条目：147 A 级、6 B 级、1 C 级，C++23 增至 18 条）；后续 `std::mdspan`、`std::flat_map`、`std::stacktrace` 与 C++26 特性将随语料扫描命中真实非测试证据后按 B/C 级持续增补。
 - **行动项**：
   - [x] 针对 C++23 剩余核心特性（如 `deducing this`、`std::mdspan`、`std::flat_map`、`std::stacktrace` 等）与 C++26 草案特性，按证据密度合理使用 B/C 级条目先建索引与证据，再按需升级为 A 级。

@@ -1,0 +1,21 @@
+{
+  "id": "ev-stdexec-auto-decay-copy-004",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/stdexec/__detail/__utility.hpp",
+  "lines": "250-256",
+  "feature": "cpp23.auto-decay-copy",
+  "pattern": "特性宏可用时把衰减拷贝辅助宏展开为 auto(...)，旧编译器回退到三目表达式",
+  "why_typical": "DECAY_COPY 需要在表达式中产生按值拷贝；C++23 的 auto(x) 比手写 decay_t 更直接，stdexec 用特性测试宏同时保留旧标准回退。",
+  "excerpt": "  inline constexpr auto __decay_copy = __decay_copy_t{};\n\n#if defined(__cpp_auto_cast) && (__cpp_auto_cast >= 202110L)\n#  define STDEXEC_DECAY_COPY(...) auto(__VA_ARGS__)\n#else\n#  define STDEXEC_DECAY_COPY(...) (true ? (__VA_ARGS__) : STDEXEC::__decay_copy(__VA_ARGS__))\n#endif",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产头文件；sender/receiver 转发路径的衰减拷贝工具，特性宏控制实现选择。"
+}

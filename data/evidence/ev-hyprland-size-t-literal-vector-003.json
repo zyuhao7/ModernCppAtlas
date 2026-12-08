@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-size-t-literal-vector-003",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/render/OpenGL.cpp",
+  "lines": "1402-1406",
+  "feature": "cpp23.size-t-literal",
+  "pattern": "容器容量由常量乘以 2uz 计算，构造参数保持 size_t",
+  "why_typical": "std::vector 的 size_type 是 size_t；在乘加表达式末尾写 2uz，避免把无符号常量先推导成 int 再隐式转换。",
+  "excerpt": "    } else {\n        shader->setUniformFloat2(SHADER_POINTER, 0.f, 0.f);\n\n        static const std::vector<float> pressedPosDefault(POINTER_PRESSED_HISTORY_LENGTH * 2uz, 0.f);\n        static const std::vector<float> pressedTimeDefault(POINTER_PRESSED_HISTORY_LENGTH, 0.f);",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-07",
+  "is_test": false,
+  "notes": "生产路径；默认指针位置历史缓冲的容量计算。"
+}

@@ -906,3 +906,21 @@ features:
     msvc: "19.37"
     source: https://en.cppreference.com/w/cpp/compiler_support/23
     checked_at: "2026-12-07"
+  cpp23.size-t-literal:
+    gcc: "11"
+    clang: "13"
+    msvc: "19.43"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"
+  cpp23.auto-decay-copy:
+    gcc: "12"
+    clang: "15"
+    msvc: "19.50"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"
+  cpp23.ranges-starts-ends-with:
+    gcc: "16"
+    clang: "18"
+    msvc: "19.31"
+    source: https://en.cppreference.com/w/cpp/compiler_support/23
+    checked_at: "2026-12-07"
