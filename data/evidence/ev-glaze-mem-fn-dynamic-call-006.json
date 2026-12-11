@@ -1,0 +1,19 @@
+{
+  "id": "ev-glaze-mem-fn-dynamic-call-006",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/api/impl.hpp",
+  "lines": "124-130",
+  "feature": "cpp11.mem-fn",
+  "pattern": "运行时反射按返回类型分支，统一用 std::mem_fn 调用成员指针",
+  "why_typical": "成员指针在运行时才从接口表取得，调用点无法提前知道成员名与对象形态；mem_fn 让同一份调用代码处理成员函数指针。",
+  "excerpt": "                           if (h == type_hash) [[likely]] {\n                              if constexpr (std::is_void_v<Ret>) {\n                                 call_args<Tuple>(std::mem_fn(val), parent, args, std::make_index_sequence<N>{});\n                              }\n                              else if constexpr (std::is_pointer_v<std::decay_t<Ret>>) {\n                                 ret = call_args<Tuple>(std::mem_fn(val), parent, args, std::make_index_sequence<N>{});\n                              }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；Glaze 反射接口把成员指针统一包装为可调用对象。"
+}
