@@ -1,0 +1,19 @@
+{
+  "id": "ev-abseil-addressof-self-assign-004",
+  "repo": "abseil/abseil-cpp",
+  "commit": "2065f4ded0558c6f89fee67c8e5228feb4eb960e",
+  "path": "absl/container/inlined_vector.h",
+  "lines": "543-547",
+  "feature": "cpp11.addressof",
+  "pattern": "拷贝赋值用 std::addressof 比较对象地址，识别自赋值",
+  "why_typical": "容器模板不能假设元素类型没有重载 operator&；自赋值检查必须拿真实地址，否则可能错误跳过赋值或破坏数据。",
+  "excerpt": "  InlinedVector& operator=(const InlinedVector& other) {\n    if (ABSL_PREDICT_TRUE(this != std::addressof(other))) {\n      const_pointer other_data = other.data();\n      assign(other_data, other_data + other.size());\n    }",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；Abseil 容器在泛型元素类型下用 addressof 做自赋值判断。"
+}

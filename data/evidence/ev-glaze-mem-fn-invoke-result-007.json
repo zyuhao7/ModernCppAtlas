@@ -1,0 +1,19 @@
+{
+  "id": "ev-glaze-mem-fn-invoke-result-007",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/util/type_traits.hpp",
+  "lines": "254-262",
+  "feature": "cpp11.mem-fn",
+  "pattern": "用 invoke_result_t<decltype(std::mem_fn(MemPtr)), T, Args...> 推导成员调用返回类型",
+  "why_typical": "编译期元编程需要与运行时调用一致的 INVOKE 规则；直接复用 mem_fn 的表达式类型，避免为每种 cv/引用限定手写特化。",
+  "excerpt": "   template <auto MemPtr, class T, class R, class... Args>\n   struct arguments<MemPtr, R (T::*)(Args...)>\n   {\n      static constexpr auto op(void* ptr, Args&&... args)\n         -> std::invoke_result_t<decltype(std::mem_fn(MemPtr)), T, Args...>\n      {\n         return (reinterpret_cast<T*>(ptr)->*MemPtr)(std::forward<Args>(args)...);\n      }\n   };",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；Glaze 在编译期复用 mem_fn 的 INVOKE 语义推导返回类型。"
+}
