@@ -1,0 +1,19 @@
+{
+  "id": "ev-stdexec-exception-ptr-task-003",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/exec/task.hpp",
+  "lines": "460-473",
+  "feature": "cpp11.exception-ptr",
+  "pattern": "awaitable 在 catch 中记录 current_exception，await_resume 中 rethrow_exception",
+  "why_typical": "调度器操作抛出的异常先存进 exception_ptr，恢复协程时再重抛，保证异常不因跨执行上下文而丢失或变成 terminate。",
+  "excerpt": "        STDEXEC_CATCH_ALL\n        {\n          __eptr_ = std::current_exception();\n          return false;\n        }\n      }\n\n      void await_resume() noexcept\n      {\n        if (__eptr_)\n        {\n          std::rethrow_exception(std::move(__eptr_));\n        }\n      }",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；stdexec task 把调度期异常保存到等待操作，恢复时重抛。"
+}

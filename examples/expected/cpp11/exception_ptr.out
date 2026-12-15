@@ -1,0 +1,8 @@
+[1] captured = yes
+[1] rethrown: disk full
+[2] made: bad state
+[3] worker error = set
+[3] main caught: worker failed
+[4] dynamic type = out_of_range: index 9
+[5] rethrows = 2
+[6] empty = no, copied = yes

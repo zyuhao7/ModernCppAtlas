@@ -1,0 +1,19 @@
+{
+  "id": "ev-asio-exception-ptr-cospawn-002",
+  "repo": "chriskohlhoff/asio",
+  "commit": "190a8d8daf1cc62909b4e0c72ff491ba264ca98e",
+  "path": "include/asio/impl/co_spawn.hpp",
+  "lines": "164-172",
+  "feature": "cpp11.exception-ptr",
+  "pattern": "协程入口 catch (...) 保存 current_exception，随后作为完成处理器参数投递",
+  "why_typical": "co_spawn 的完成处理器签名固定为 void(std::exception_ptr, T)；异常必须跨事件循环与线程边界传播，不能被协程入口吞掉。",
+  "excerpt": "#if !defined(ASIO_NO_EXCEPTIONS)\n  catch (...)\n  {\n    if (done)\n      throw;\n\n    e = std::current_exception();\n  }\n#endif // !defined(ASIO_NO_EXCEPTIONS)",
+  "license": "BSL-1.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；Asio co_spawn 将协程异常转为 exception_ptr 交给完成处理器。"
+}

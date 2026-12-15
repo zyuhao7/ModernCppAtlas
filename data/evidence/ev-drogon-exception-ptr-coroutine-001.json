@@ -1,0 +1,19 @@
+{
+  "id": "ev-drogon-exception-ptr-coroutine-001",
+  "repo": "drogonframework/drogon",
+  "commit": "3aae769cc405cf5abb9d477675c6430924f02c7c",
+  "path": "lib/inc/drogon/utils/coroutine.h",
+  "lines": "229-240",
+  "feature": "cpp11.exception-ptr",
+  "pattern": "协程 promise 在 unhandled_exception 中保存 current_exception，result() 时重抛",
+  "why_typical": "异步任务抛出的异常无法沿协程栈恢复给调用方；promise 用 exception_ptr 保存，等待方消费结果时在调用点重新抛出。",
+  "excerpt": "        void unhandled_exception()\n        {\n            exception_ = std::current_exception();\n        }\n\n        T &&result() &&\n        {\n            if (exception_ != nullptr)\n                std::rethrow_exception(exception_);\n            assert(value.has_value() == true);\n            return std::move(value.value());\n        }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；Drogon 协程任务把异常保存到 promise，result() 在等待方重抛。"
+}

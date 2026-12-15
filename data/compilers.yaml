@@ -354,6 +354,18 @@ features:
     msvc: "16.0"
     source: https://en.cppreference.com/w/cpp/compiler_support/11
     checked_at: "2026-10-30"
+  cpp11.mem-fn:
+    gcc: "4.4"
+    clang: "3.1"
+    msvc: "16.0"
+    source: https://en.cppreference.com/w/cpp/compiler_support/11
+    checked_at: "2026-12-11"
+  cpp11.addressof:
+    gcc: "4.4"
+    clang: "3.0"
+    msvc: "16.0"
+    source: https://en.cppreference.com/w/cpp/compiler_support/11
+    checked_at: "2026-12-11"
   cpp11.array:
     gcc: "4.4"
     clang: "3.0"
@@ -534,6 +546,12 @@ features:
     msvc: "19.0"
     source: https://en.cppreference.com/w/cpp/compiler_support/11
     checked_at: "2026-11-10"
+  cpp11.exception-ptr:
+    gcc: "4.4"
+    clang: "3.0"
+    msvc: "19.0"
+    source: https://en.cppreference.com/w/cpp/compiler_support/11
+    checked_at: "2026-12-11"
   cpp11.mutex:
     gcc: "4.4"
     clang: "3.0"

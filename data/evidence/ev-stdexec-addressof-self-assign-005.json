@@ -1,0 +1,19 @@
+{
+  "id": "ev-stdexec-addressof-self-assign-005",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/stdexec/__detail/__any.hpp",
+  "lines": "934-943",
+  "feature": "cpp11.addressof",
+  "pattern": "移动赋值前用 std::addressof 判断是否为同一对象",
+  "why_typical": "类型擦除包装器在泛型代码中操作未知类型，不能依赖 operator& 的默认语义；addressof 提供稳定真实地址。",
+  "excerpt": "    constexpr __value_proxy_root &operator=(__value_proxy_root &&__other) noexcept\n      requires __movable\n    {\n      if (this != std::addressof(__other))\n      {\n        __reset_();\n        swap(__other);\n      }\n      return *this;\n    }",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "regex",
+  "verified_by": ["zyuhao7"],
+  "verified_at": "2026-12-11",
+  "is_test": false,
+  "notes": "生产路径；stdexec 类型擦除包装器的移动赋值自赋值检查。"
+}
