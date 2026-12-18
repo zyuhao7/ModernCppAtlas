@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-reflection-member-name-003",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/reflection/get_name.hpp",
+  "lines": "32-38",
+  "feature": "cpp26.reflection",
+  "pattern": "用 nonstatic_data_members_of 与 identifier_of 在编译期读取结构体第 I 个成员名",
+  "why_typical": "序列化库把标准反射作为传统宏与结构化绑定反射的替代后端，按索引查询成员名。",
+  "excerpt": "   // Get member name using P2996 reflection\n   template <class T, size_t I>\n   consteval std::string_view get_member_name_p2996()\n   {\n      auto members = std::meta::nonstatic_data_members_of(^^T, reflection_access_ctx());\n      return std::meta::identifier_of(members[I]);\n   }",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：glaze 的 P2996 成员名反射实现，由 GLZ_REFLECTION26 开关控制。"
+}

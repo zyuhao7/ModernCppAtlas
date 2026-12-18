@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-inplace-vector-direct-001",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "include/simdjson/internal/direct_parse.h",
+  "lines": "381-388",
+  "feature": "cpp26.inplace-vector",
+  "pattern": "用类型特征识别 std::inplace_vector，并受 __cpp_lib_inplace_vector 特性宏保护",
+  "why_typical": "解析器为固定容量连续容器提供专用填充路径，同时保留对无该设施工具链的回退。",
+  "excerpt": "#ifdef __cpp_lib_inplace_vector\ntemplate <typename E, size_t N> struct is_direct_sequence<std::inplace_vector<E, N>> : std::true_type {};\n#endif\n\ntemplate <typename V> struct is_inplace_vector : std::false_type {};\n#ifdef __cpp_lib_inplace_vector\ntemplate <typename E, size_t N> struct is_inplace_vector<std::inplace_vector<E, N>> : std::true_type {};\n#endif",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdjson 直接解析路径的容器分类 traits。"
+}

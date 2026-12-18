@@ -1,0 +1,21 @@
+{
+  "id": "ev-mpunits-text-encoding-literal-002",
+  "repo": "mpusz/mp-units",
+  "commit": "27d2def9082ce00d7eb4f75695dbead4a748f23f",
+  "path": "src/core/include/mp-units/bits/text_tools.h",
+  "lines": "108-112",
+  "feature": "cpp26.text-encoding",
+  "pattern": "用 std::text_encoding::literal() 检查源字符串字面量编码是否为 UTF-8，不是则回退到可移植文本",
+  "why_typical": "单位符号包含 Unicode 字符，库先确认字面量编码，避免按错误编码拷贝字符。",
+  "excerpt": "#if __cpp_lib_text_encoding\n      if (std::text_encoding::literal().mib() != std::text_encoding::id::UTF8)\n        // fallback to portable mode\n        return ::mp_units::detail::copy(txt.portable().begin(), txt.portable().end(), out);\n#endif",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：mp-units 将符号文本写入输出迭代器时的字面量编码检测。"
+}

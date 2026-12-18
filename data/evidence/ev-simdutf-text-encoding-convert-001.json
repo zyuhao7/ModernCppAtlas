@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdutf-text-encoding-convert-001",
+  "repo": "simdutf/simdutf",
+  "commit": "59589cd3df6823cbfdbd253cde3377e7c3e1fe9b",
+  "path": "include/simdutf/encoding_types.h",
+  "lines": "78-92",
+  "feature": "cpp26.text-encoding",
+  "pattern": "在 std::text_encoding 可用时把内部编码枚举映射成标准 id 枚举",
+  "why_typical": "库对外转换接口使用标准编码枚举，调用方不再依赖私有常量；特性宏保证旧工具链可编译。",
+  "excerpt": "simdutf_warn_unused constexpr std::text_encoding\nto_std_encoding(encoding_type enc) noexcept {\n  switch (enc) {\n  case UTF8:\n    return std::text_encoding(std::text_encoding::id::UTF8);\n  case UTF16_LE:\n    return std::text_encoding(std::text_encoding::id::UTF16LE);\n  case UTF16_BE:\n    return std::text_encoding(std::text_encoding::id::UTF16BE);\n  case UTF32_LE:\n    return std::text_encoding(std::text_encoding::id::UTF32LE);\n  case UTF32_BE:\n    return std::text_encoding(std::text_encoding::id::UTF32BE);\n  case Latin1:\n    return std::text_encoding(std::text_encoding::id::ISOLatin1);",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdutf 的 to_std_encoding 重载，受 SIMDUTF_HAS_STD_TEXT_ENCODING 保护。"
+}

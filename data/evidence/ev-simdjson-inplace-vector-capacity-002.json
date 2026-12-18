@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-inplace-vector-capacity-002",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "include/simdjson/internal/direct_parse.h",
+  "lines": "400-410",
+  "feature": "cpp26.inplace-vector",
+  "pattern": "通过 max_size 判断 inplace_vector 已满，满容量时走回退路径并报告 CAPACITY",
+  "why_typical": "固定容量容器不能扩容，解析前先检查容量，避免追加元素时抛出异常。",
+  "excerpt": "// A std::inplace_vector that is full makes the parsers below fall back to On\n// Demand, which reports CAPACITY.\ntemplate <typename V>\nsimdjson_inline bool is_full(const V &out) noexcept {\n  if constexpr (is_inplace_vector<V>::value) {\n    return out.size() >= out.max_size();\n  } else {\n    (void)out;\n    return false;\n  }\n}",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdjson 数组解析前的容量检查；满容量交给 On Demand 路径返回 CAPACITY 错误。"
+}
