@@ -35,7 +35,7 @@ claims:
 <!-- compile -->
 
 ```cpp
-#include <iostream>
+#include <cstdio>
 #include <version>
 
 #if defined(__cpp_lib_inplace_vector)
@@ -47,10 +47,10 @@ int main() {
   std::inplace_vector<int, 4> values;
   values.push_back(1);
   values.push_back(2);
-  std::cout << values.size() << ' ' << values.max_size() << ' '
-            << values[1] << '\n';
+  std::printf("%zu %zu %d\n", values.size(), values.max_size(),
+              values[1]);
 #else
-  std::cout << "inplace_vector unavailable\n";
+  std::puts("inplace_vector unavailable");
 #endif
 }
 ```

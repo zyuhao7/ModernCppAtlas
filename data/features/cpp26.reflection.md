@@ -37,7 +37,7 @@ claims:
 <!-- compile -->
 
 ```cpp
-#include <iostream>
+#include <cstdio>
 #include <version>
 
 #if defined(__cpp_impl_reflection) && defined(__cpp_lib_reflection)
@@ -58,9 +58,10 @@ consteval std::string_view first_member_name() {
 
 int main() {
 #if defined(__cpp_impl_reflection) && defined(__cpp_lib_reflection)
-  std::cout << first_member_name() << '\n';
+  auto name = first_member_name();
+  std::printf("%.*s\n", static_cast<int>(name.size()), name.data());
 #else
-  std::cout << "reflection unavailable\n";
+  std::puts("reflection unavailable");
 #endif
 }
 ```

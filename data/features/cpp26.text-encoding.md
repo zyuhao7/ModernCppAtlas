@@ -32,7 +32,7 @@ claims:
 <!-- compile -->
 
 ```cpp
-#include <iostream>
+#include <cstdio>
 #include <version>
 
 #if defined(__cpp_lib_text_encoding) && __cpp_lib_text_encoding >= 202306L
@@ -42,12 +42,11 @@ claims:
 int main() {
 #if defined(__cpp_lib_text_encoding) && __cpp_lib_text_encoding >= 202306L
   std::text_encoding utf8(std::text_encoding::id::UTF8);
-  std::cout << utf8.name() << '\n';
-  std::cout << (std::text_encoding::literal().mib() ==
-                std::text_encoding::id::UTF8)
-            << '\n';
+  std::puts(utf8.name());
+  std::printf("%d\n", static_cast<int>(std::text_encoding::literal().mib() ==
+                                       std::text_encoding::id::UTF8));
 #else
-  std::cout << "text_encoding unavailable\n";
+  std::puts("text_encoding unavailable");
 #endif
 }
 ```
