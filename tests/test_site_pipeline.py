@@ -83,3 +83,23 @@ class CompilerProvenanceTests(unittest.TestCase):
         )
         self.assertIn(f"[cppreference 编译器支持]({compiler['source']})", metadata)
         self.assertIn(f"查阅日期 {compiler['checked_at']}", metadata)
+
+    def test_unsupported_compiler_omits_plus_suffix(self) -> None:
+        meta = {
+            "standard": "C++26",
+            "difficulty": 4,
+            "status": "final",
+            "tier": "B",
+            "last_verified": "2026-12-18",
+        }
+        compilers = {
+            "gcc": "16",
+            "clang": "未支持",
+            "msvc": "未支持",
+            "source": "https://en.cppreference.com/w/cpp/compiler_support/26",
+            "checked_at": "2026-12-18",
+        }
+        table = build_site.feature_meta_table(meta, [{"level": "manual"}], compilers)
+
+        self.assertIn("GCC 16+ · Clang 未支持 · MSVC 未支持", table)
+        self.assertNotIn("未支持+", table)

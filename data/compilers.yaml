@@ -942,3 +942,21 @@ features:
     msvc: "19.31"
     source: https://en.cppreference.com/w/cpp/compiler_support/23
     checked_at: "2026-12-07"
+  cpp26.reflection:
+    gcc: "16"
+    clang: "未支持"
+    msvc: "未支持"
+    source: https://en.cppreference.com/w/cpp/compiler_support/26
+    checked_at: "2026-12-18"
+  cpp26.inplace-vector:
+    gcc: "16"
+    clang: "未支持"
+    msvc: "未支持"
+    source: https://en.cppreference.com/w/cpp/compiler_support/26
+    checked_at: "2026-12-18"
+  cpp26.text-encoding:
+    gcc: "14"
+    clang: "未支持"
+    msvc: "未支持"
+    source: https://en.cppreference.com/w/cpp/compiler_support/26
+    checked_at: "2026-12-18"

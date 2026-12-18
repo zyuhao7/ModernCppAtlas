@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-inplace-vector-fixed-capacity-003",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "include/simdjson/generic/ondemand/std_deserialize.h",
+  "lines": "142-149",
+  "feature": "cpp26.inplace-vector",
+  "pattern": "用概念描述 try_emplace_back 与 max_size 固定的容器，例如 std::inplace_vector",
+  "why_typical": "反序列化层把固定容量容器与可自动扩容容器分开，超容量时避免异常。",
+  "excerpt": "// A container with try_emplace_back, such as std::inplace_vector, has a fixed\n// capacity and throws when it is exceeded.\ntemplate <typename T>\nconcept fixed_capacity = requires(T &c, typename T::value_type &&v) {\n  c.try_emplace_back(std::move(v));\n  { c.size() } -> std::convertible_to<size_t>;\n  { c.max_size() } -> std::convertible_to<size_t>;\n};",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdjson On Demand 容器反序列化的 fixed_capacity 概念约束。"
+}

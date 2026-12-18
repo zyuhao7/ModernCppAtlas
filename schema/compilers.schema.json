@@ -15,9 +15,9 @@
           "additionalProperties": false,
           "required": ["gcc", "clang", "msvc", "source", "checked_at"],
           "properties": {
-            "gcc": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$" },
-            "clang": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$" },
-            "msvc": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$" },
+            "gcc": { "type": "string", "pattern": "^(?:[0-9]+(\\.[0-9]+)*|未支持)$" },
+            "clang": { "type": "string", "pattern": "^(?:[0-9]+(\\.[0-9]+)*|未支持)$" },
+            "msvc": { "type": "string", "pattern": "^(?:[0-9]+(\\.[0-9]+)*|未支持)$" },
             "source": {
               "type": "string",
               "pattern": "^https://en\\.cppreference\\.com/w/cpp/compiler_support/(11|14|17|20|23|26)$"

@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-reflection-member-loop-001",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "include/simdjson/generic/builder/json_builder.h",
+  "lines": "192-198",
+  "feature": "cpp26.reflection",
+  "pattern": "用模板 for 展开 nonstatic_data_members_of 的结果，并通过拼接符访问成员",
+  "why_typical": "P2996 的典型组合：列出非静态数据成员、用 define_static_array 固定数组、在编译期循环中拼接成员引用。",
+  "excerpt": "  template for (constexpr auto dm : std::define_static_array(std::meta::nonstatic_data_members_of(^^T, std::meta::access_context::unchecked()))) {\n    if constexpr (is_serialized_member(dm)) {\n      found = found || reaches<Target, std::remove_cvref_t<decltype(std::declval<const T &>().[:dm:])>, T, Visiting...>();\n    }\n  };\n  return found;\n}",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdjson 反射序列化辅助函数，检测结构体成员可达性。"
+}

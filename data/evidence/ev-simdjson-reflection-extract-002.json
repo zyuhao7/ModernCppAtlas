@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-reflection-extract-002",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "include/simdjson/generic/ondemand/document-inl.h",
+  "lines": "638-647",
+  "feature": "cpp26.reflection",
+  "pattern": "用模板 for 遍历反射出的成员，按 identifier_of 生成字段名并用拼接符读取字段",
+  "why_typical": "提取指定字段时把反射元数据映射成 JSON 键名和成员引用，遍历在编译期完成。",
+  "excerpt": "  template for (constexpr auto mem : std::define_static_array(\n      std::meta::nonstatic_data_members_of(^^T, std::meta::access_context::unchecked()))) {\n\n    if constexpr (!std::meta::is_const(mem) && std::meta::is_public(mem)) {\n      constexpr std::string_view key = std::define_static_string(std::meta::identifier_of(mem));\n\n      // Only extract this field if it's in our list of requested fields\n      if constexpr (should_extract(key)) {\n        // Try to find and extract the field\n        if constexpr (concepts::optional_type<decltype(out.[:mem:])>) {",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-18",
+  "is_test": false,
+  "notes": "生产路径：simdjson On Demand 的 extract_into 字段提取。"
+}

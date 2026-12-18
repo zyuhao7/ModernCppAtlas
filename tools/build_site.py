@@ -154,9 +154,14 @@ def review_text(meta: dict) -> str:
 def feature_meta_table(meta: dict, records: list[dict], compilers: dict) -> str:
     levels = Counter(record["level"] for record in records)
     level_text = ", ".join(f"{name} {count}" for name, count in sorted(levels.items()))
-    compiler_text = (
-        f"GCC {compilers['gcc']}+ · Clang {compilers['clang']}+ · "
-        f"MSVC {compilers['msvc']}+"
+
+    def version_label(name: str, version: str) -> str:
+        suffix = "" if version == "未支持" else "+"
+        return f"{name} {version}{suffix}"
+
+    compiler_text = " · ".join(
+        version_label(name, compilers[key])
+        for name, key in [("GCC", "gcc"), ("Clang", "clang"), ("MSVC", "msvc")]
     )
     return (
         "| 标准 | 难度 | 状态 | 分级 | 证据 | 审阅 | 最后校验 |\n"
