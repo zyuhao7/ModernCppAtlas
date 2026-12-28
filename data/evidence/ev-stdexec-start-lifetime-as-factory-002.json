@@ -1,0 +1,21 @@
+{
+  "id": "ev-stdexec-start-lifetime-as-factory-002",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/exec/function.hpp",
+  "lines": "146-158",
+  "feature": "cpp23.start-lifetime-as",
+  "pattern": "在对齐存储上调用 std::start_lifetime_as<Factory> 恢复类型擦除保存的工厂对象",
+  "why_typical": "类型擦除容器把具体工厂对象存进字节缓冲区，连接时需要在同一存储上显式开始对象生命周期再恢复引用。",
+  "excerpt": "      template <class Factory>\n      static constexpr auto _mk_opstate(void *storage, _receiver_t rcvr, Args &&...args)  //\n        -> _any::_any_opstate_base\n      {\n        auto &make_sender = *__std::start_lifetime_as<Factory>(storage);\n        auto  alloc       = choose_frame_allocator(get_env(rcvr));\n        return _any::_any_opstate_base(__in_place_from,\n                                       std::allocator_arg,\n                                       alloc,\n                                       STDEXEC::connect,\n                                       __invoke(make_sender, static_cast<Args &&>(args)...),\n                                       static_cast<_receiver_t &&>(rcvr));\n      }",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": false,
+  "notes": "生产头文件；function 类型擦除路径从 storage 恢复 Factory 对象。"
+}

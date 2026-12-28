@@ -1,0 +1,21 @@
+{
+  "id": "ev-stdexec-start-lifetime-as-any-003",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/stdexec/__detail/__any.hpp",
+  "lines": "965-970",
+  "feature": "cpp23.start-lifetime-as",
+  "pattern": "在交换路径上对两个字节缓冲区调用 std::start_lifetime_as 恢复已保存的 tagged 指针",
+  "why_typical": "any 的小对象缓冲区保存指针状态，移动或交换时需要显式开始对象生命周期后再读取和交换。",
+  "excerpt": "        auto &__this_ptr = *__std::start_lifetime_as<__tagged_ptr>(__buff_);\n        auto &__that_ptr = *__std::start_lifetime_as<__tagged_ptr>(__other.__buff_);\n\n        // This also covers the case where both __this_ptr and __that_ptr are null.\n        if (__this_ptr.__is_tagged() && __that_ptr.__is_tagged())\n          return std::swap(__this_ptr, __that_ptr);",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": false,
+  "notes": "生产头文件；any 交换路径通过 start_lifetime_as 恢复 __tagged_ptr。"
+}

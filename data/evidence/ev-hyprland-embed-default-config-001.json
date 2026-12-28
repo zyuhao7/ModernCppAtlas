@@ -1,0 +1,21 @@
+{
+  "id": "ev-hyprland-embed-default-config-001",
+  "repo": "hyprwm/Hyprland",
+  "commit": "0aa6745f705f2c4b0a5004eb019ef76e5bbdb426",
+  "path": "src/config/lua/DefaultConfig.hpp",
+  "lines": "14-16",
+  "feature": "cpp26.embed",
+  "pattern": "用 #embed 把默认 Lua 配置文件字节直接展开到 constexpr 字符数组",
+  "why_typical": "合成器需要把示例配置随二进制分发，用 #embed 省去生成头文件和运行时读文件的步骤。",
+  "excerpt": "inline constexpr char             EXAMPLE_CONFIG_BYTES_LUA[] = {\n#embed \"../../../example/hyprland.lua\"\n};",
+  "license": "BSD-3-Clause",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": false,
+  "notes": "生产头文件；默认配置资源在编译期嵌入为字节数组。"
+}
