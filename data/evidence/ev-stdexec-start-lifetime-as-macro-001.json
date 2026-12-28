@@ -1,0 +1,21 @@
+{
+  "id": "ev-stdexec-start-lifetime-as-macro-001",
+  "repo": "NVIDIA/stdexec",
+  "commit": "6d7ad689f4d4831c5136e4abe1c601f9a3b64e43",
+  "path": "include/stdexec/__detail/__utility.hpp",
+  "lines": "313-321",
+  "feature": "cpp23.start-lifetime-as",
+  "pattern": "用 __cpp_lib_start_lifetime_as 特性宏检测标准设施，旧标准库回退到 std::launder",
+  "why_typical": "库头文件需要在标准库尚未提供 start_lifetime_as 时保持可编译，用特性宏把标准实现与 launder 回退包在同一抽象后面。",
+  "excerpt": "#if defined(__cpp_lib_start_lifetime_as) && __cpp_lib_start_lifetime_as >= 202207L\n    using std::start_lifetime_as;\n#else\n    template <class _Ty>\n    STDEXEC_ATTRIBUTE(nodiscard, always_inline)\n    _Ty* start_lifetime_as(void* __ptr) noexcept\n    {\n      return std::launder(static_cast<_Ty*>(__ptr));\n    }",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": false,
+  "notes": "生产头文件；std::start_lifetime_as 的可移植检测与回退封装。"
+}

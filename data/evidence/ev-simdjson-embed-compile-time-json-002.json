@@ -1,0 +1,21 @@
+{
+  "id": "ev-simdjson-embed-compile-time-json-002",
+  "repo": "simdjson/simdjson",
+  "commit": "e1aec421bdbb6c0c177ba2c7c8ebb353faa11f5b",
+  "path": "tests/compile_time/compile_time_json_tests.cpp",
+  "lines": "710-723",
+  "feature": "cpp26.embed",
+  "pattern": "用 __cpp_pp_embed 门控 #embed，把 JSON 数据展开到 constexpr 字节数组并补零",
+  "why_typical": "编译期 JSON 解析测试需要把样例文件嵌入二进制，同时通过特性宏兼容不支持 #embed 的旧编译器。",
+  "excerpt": "#if defined(__cpp_pp_embed) && __cpp_pp_embed >= 202502L\n#define TEST_EMBED_SUPPORTED\n/**\n * Test: #embed support for external JSON files (C++26)\n */\nbool test_embed_example_config_json() {\n    TEST_START();\n\n    // C++26 #embed allows embedding files directly into the binary at compile time\n    // This creates a const char array with the file contents plus null terminator\n    constexpr const unsigned char example_config_json[] = {\n        #embed \"../../jsonexamples/example_config.json\"\n        , 0\n    };",
+  "license": "Apache-2.0",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": true,
+  "notes": "测试路径；验证 #embed 与编译期 JSON 解析的组合，并覆盖特性宏门控。"
+}

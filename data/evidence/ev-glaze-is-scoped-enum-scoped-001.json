@@ -1,0 +1,21 @@
+{
+  "id": "ev-glaze-is-scoped-enum-scoped-001",
+  "repo": "stephenberry/glaze",
+  "commit": "d78832c82289c61a9315bfbc35332cec9f4e93ca",
+  "path": "include/glaze/reflection/get_name.hpp",
+  "lines": "665-668",
+  "feature": "cpp23.is-scoped-enum",
+  "pattern": "用 requires 与 std::is_scoped_enum_v 约束作用域枚举的 get_name 重载",
+  "why_typical": "枚举名解析在作用域枚举与非作用域枚举下格式不同，用类型特征把两种重载分开以避免歧义。",
+  "excerpt": "   template <auto E>\n      requires(std::is_enum_v<decltype(E)> && std::is_scoped_enum_v<decltype(E)>)\n   consteval auto get_name()\n   {",
+  "license": "MIT",
+  "generated": false,
+  "level": "manual",
+  "discovered_by": "manual",
+  "verified_by": [
+    "zyuhao7"
+  ],
+  "verified_at": "2026-12-28",
+  "is_test": false,
+  "notes": "生产头文件；作用域枚举的 consteval get_name 重载约束。"
+}
